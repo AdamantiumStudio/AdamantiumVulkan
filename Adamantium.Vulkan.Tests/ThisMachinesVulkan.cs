@@ -226,9 +226,9 @@ internal sealed unsafe class ThisMachinesVulkan
                        ?? throw new NoVulkanHereException($"KosmicKrisp is not installed: no {KosmicKrispManifest}");
 
         using var document = JsonDocument.Parse(File.ReadAllText(manifest));
-        var library = document.RootElement.GetProperty("ICD").GetProperty("library_path").GetString()!;
+        var library = document.RootElement.GetProperty("ICD").GetProperty("library_path").GetString();
         if (library.Contains('/') && !Path.IsPathRooted(library))
-            library = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(manifest)!, library));
+            library = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(manifest), library));
 
         _driver = NativeLibrary.Load(library);
         var getInstanceProcAddr = (delegate* unmanaged<VkInstance_T, sbyte*, nuint>)NativeLibrary.GetExport(_driver,
