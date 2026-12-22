@@ -1,0 +1,36 @@
+AccelerationStructureInstanceDescriptor 64 0 48 52 56 60
+AccelerationStructureMotionInstanceDescriptor 44 0 4 8 12 16 20 24 28 32 36 40
+AccelerationStructureSizes 24 0 8 16
+AccelerationStructureUserIDInstanceDescriptor 68 0 48 52 56 60 64
+AxisAlignedBoundingBox 24 0 12
+BufferRange 16 0 8
+CGSize 16 0 8
+ClearColor 32 0 8 16 24
+ComponentTransform 64 0 12 24 36 52
+CopySparseBufferMappingOperation 24 0 16
+CopySparseTextureMappingOperation 104 0 48 56 64 88 96
+DispatchThreadgroupsIndirectArguments 12 0
+DispatchThreadsIndirectArguments 24 0 12
+DrawIndexedPrimitivesIndirectArguments 20 0 4 8 12 16
+DrawPrimitivesIndirectArguments 16 0 4 8 12
+IndirectAccelerationStructureInstanceDescriptor 72 0 48 52 56 60 64
+IndirectAccelerationStructureMotionInstanceDescriptor 48 0 4 8 12 16 24 28 32 36 40 44
+IndirectCommandBufferExecutionRange 8 0 4
+IntersectionFunctionBufferArguments 24 0 8 16
+NSRange 16 0 8
+Origin 24 0 8 16
+PackedFloat3 12 0 4 8
+PackedFloat4x3 48 0
+PackedFloatQuaternion 16 0 4 8 12
+Region 48 0 24
+ResourceID 8 0
+SamplePosition 8 0 4
+ScissorRect 32 0 8 16 24
+Size 24 0 8 16
+SizeAndAlign 16 0 8
+TextureSwizzleChannels 4 0 1 2 3
+TimestampHeapEntry 8 0
+UpdateSparseBufferMappingOperation 32 0 8 24
+UpdateSparseTextureMappingOperation 80 0 8 56 64 72
+VertexAmplificationViewMapping 8 0 4
+Viewport 48 0 8 16 24 32 40

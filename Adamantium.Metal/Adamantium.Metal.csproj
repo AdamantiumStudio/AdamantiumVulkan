@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!-- Not published yet: the bindings are still being made. -->
+    <IsPackable>false</IsPackable>
+    <PackageId>Adamantium.Metal</PackageId>
+    <Version>0.1.0</Version>
+    <Description>C# bindings to Apple's Metal, generated from the SDK's own headers: devices, queues, resources, pipelines and encoders of Metal 4 as ordinary .NET classes, called through the Objective-C runtime.</Description>
+    <PackageTags>metal;graphics;bindings;interop;gpu;macos;ios</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <QuantumBindingUtilsReference Include="QuantumBinding.Utils" />
+  </ItemGroup>
+
+</Project>
