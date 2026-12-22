@@ -1,13 +1,15 @@
 # AdamantiumVulkan
 
-C# bindings to the Vulkan API, generated from the Khronos registry, with hand-written wrappers over the generated
-interop so that calling Vulkan reads as C# rather than as marshalling.
+C# bindings to graphics APIs: Vulkan, generated from the Khronos registry, with hand-written wrappers over the generated
+interop so that calling Vulkan reads as C# rather than as marshalling; and WebGPU, for .NET in the browser.
 
 The Vulkan bindings come from `vk.xml` and `video.xml` - the registry Khronos publishes as the specification's own
 machine-readable form - so extensions, aliases, enum extensions and the structure chains arrive as the registry
 defines them rather than as a parse of the headers happened to see them.
 
-The other three packages have no registry to read from, so their bindings are generated from the C headers by
+The WebGPU bindings come from `webgpu.idl`, the WebIDL the W3C publishes with the specification.
+
+The other packages have no registry to read from, so their bindings are generated from the C headers by
 [QuantumBinding](https://github.com/AdamantiumStudio/QuantumBinding), which parses through Clang's own front end
 rather than a bespoke parser: macros, bitfields, anonymous unions and platform conditionals mean there what they
 mean to a C compiler.
@@ -24,11 +26,48 @@ carry no dependency on it and can be used on their own.
 | [`Adamantium.Vulkan.Slang`](https://www.nuget.org/packages/Adamantium.Vulkan.Slang) | Bindings to the Slang shader compiler, shipping the compiler itself and its language server, `slangd` |
 | [`Adamantium.Vulkan.Spirv`](https://www.nuget.org/packages/Adamantium.Vulkan.Spirv) | Bindings to SPIRV-Cross, for reading back what a compiled shader declares |
 | [`Adamantium.Vulkan.ShaderObjectLayer`](https://www.nuget.org/packages/Adamantium.Vulkan.ShaderObjectLayer) | Khronos' `VK_LAYER_KHRONOS_shader_object` for Windows x64, Linux x64 and macOS arm64, copied beside the application under `vulkan/layers/<rid>/`: shader objects on a driver without them |
+| `Adamantium.WebGpu` | Bindings to WebGPU for .NET in the browser; not published yet |
 
 ```
 dotnet add package Adamantium.Vulkan
 dotnet add package Adamantium.Vulkan.Loader
 ```
+
+## WebGPU
+
+WebGPU in a browser is reached from JavaScript alone, so `Adamantium.WebGpu` has two halves, both generated: the classes
+a C# program uses, and a script that makes the calls. What C# calls is written into memory and made by the script in one
+go when a queue is submitted to, so a frame does not cross into JavaScript for each draw. The script comes inside the
+assembly.
+
+```csharp
+var gpu = await Gpu.OpenAsync();                    // null where the browser has no WebGPU
+var adapter = await gpu.RequestAdapterAsync();      // null where it has no graphics card to give
+var device = await adapter.RequestDeviceAsync();
+var context = gpu.GetCanvasContext(gpu.FindElement("#canvas"));
+context.Configure(new GpuCanvasConfiguration { Device = device, Format = gpu.GetPreferredCanvasFormat() });
+
+using var frame = context.GetCurrentTexture();
+var encoder = device.CreateCommandEncoder();
+var pass = encoder.BeginRenderPass(new GpuRenderPassDescriptor
+{
+    ColorAttachments =
+    [
+        new GpuRenderPassColorAttachment
+        {
+            View = frame, ClearValue = new GpuColor(0, 0, 0, 1), LoadOp = GpuLoadOp.Clear, StoreOp = GpuStoreOp.Store
+        }
+    ]
+});
+pass.SetPipeline(pipeline);
+pass.Draw(3);
+pass.End();
+device.Queue.Submit(encoder.Finish());
+```
+
+Names are the specification's own, `GPUBuffer` being `GpuBuffer` and `createBuffer` `CreateBuffer`. An object the page
+holds is let go of with `Dispose`; an encoder that ended and a command buffer that was submitted let go of themselves. It
+runs on the page's main thread, for an application of the `Microsoft.NET.Sdk.WebAssembly` SDK.
 
 ## Requirements
 
@@ -72,6 +111,10 @@ the `QuantumBinding.Generator` package, and the SPIR-V headers from the Vulkan S
 cd Adamantium.Vulkan.Generator
 dotnet run -c Release
 ```
+
+The WebGPU bindings are regenerated the same way in `Adamantium.WebGpu.Generator`, from a newer
+[`webgpu.idl`](https://gpuweb.github.io/gpuweb/webgpu.idl) put in its folder; that needs neither QuantumBinding nor an SDK.
+Their tests draw in this machine's Edge or Chrome, with no window shown, and are ignored where there is neither.
 
 ## Status
 

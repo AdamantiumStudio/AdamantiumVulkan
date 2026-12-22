@@ -1,0 +1,9 @@
+// What webgpu.idl names and the HTML specification defines: https://html.spec.whatwg.org
+
+enum PredefinedColorSpace { "srgb", "srgb-linear", "display-p3", "display-p3-linear" };
+
+enum CanvasToneMappingMode { "standard", "extended" };
+
+dictionary CanvasToneMapping {
+    CanvasToneMappingMode mode = "standard";
+};

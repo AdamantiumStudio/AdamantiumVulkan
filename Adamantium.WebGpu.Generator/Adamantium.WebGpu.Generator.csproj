@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Writes Adamantium.WebGpu/Generated from webgpu.idl, the WebGPU specification's own description of its API. Run from
+       this folder: dotnet run -c Release -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="webgpu.idl;page.idl;page.js" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
