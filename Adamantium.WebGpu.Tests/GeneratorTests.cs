@@ -1,5 +1,7 @@
-using Adamantium.WebGpu.Generator.Generation;
-using Adamantium.WebGpu.Generator.Idl;
+using Adamantium.WebGpu.Generator;
+using Adamantium.WebGpu.Generator.Parser;
+using Adamantium.WebGpu.Generator.Parser.Schema;
+using Adamantium.WebGpu.Generator.Processors;
 using NUnit.Framework;
 
 namespace Adamantium.WebGpu.Tests;
@@ -11,12 +13,13 @@ public class GeneratorTests
     [Test]
     public void TheFilesOfTheBinding_AreWhatTheGeneratorWrites()
     {
-        var folder = Path.Combine(TestContext.CurrentContext.TestDirectory, "Generated");
-        var written = Directory.EnumerateFiles(folder)
-            .ToDictionary(Path.GetFileName, file => File.ReadAllText(file).ReplaceLineEndings("\n"));
+        var folder = TestContext.CurrentContext.TestDirectory;
+        var now = Path.Combine(folder, "GeneratedNow");
 
-        var expected = Binding.Generate(TestContext.CurrentContext.TestDirectory);
+        new WebGpuBindingGenerator(now).Run();
 
+        var written = ReadFiles(Path.Combine(folder, "Generated"));
+        var expected = ReadFiles(now);
         Assert.That(written.Keys, Is.EquivalentTo(expected.Keys));
         foreach (var (name, text) in expected) Assert.That(written[name], Is.EqualTo(text), name);
     }
@@ -29,14 +32,14 @@ public class GeneratorTests
     [TestCase("one-minus-src1-alpha", "OneMinusSrc1Alpha")]
     public void AnEnumValue_ReadsAsOneOfCSharp(string value, string name)
     {
-        Assert.That(Names.EnumValue(value), Is.EqualTo(name));
+        Assert.That(EnumItemNamesPass.NameOf(value), Is.EqualTo(name));
     }
 
     [Test]
     public void TypesInsideTypes_AreReadWhole()
     {
         var document = new IdlDocument();
-        IdlParser.Read("""
+        WebIdlReader.Read("""
             // A comment.
             dictionary Limits : Base {
                 record<DOMString, (GPUSize64 or undefined)> values = {};
@@ -64,8 +67,12 @@ public class GeneratorTests
     {
         const string text = "enum A {\n  \"a\",\n  b\n};";
 
-        var error = Assert.Throws<FormatException>(() => IdlParser.Read(text, new IdlDocument()));
+        var error = Assert.Throws<FormatException>(() => WebIdlReader.Read(text, new IdlDocument()));
 
         Assert.That(error.Message, Does.StartWith("Line 3: 'b'"));
     }
+
+    private static Dictionary<string, string> ReadFiles(string folder) =>
+        Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories).ToDictionary(
+            file => Path.GetRelativePath(folder, file), file => File.ReadAllText(file).ReplaceLineEndings("\n"));
 }

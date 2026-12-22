@@ -24,7 +24,7 @@
 
   <!-- What the generator wrote, to compare with what it writes now. -->
   <ItemGroup>
-    <None Include="..\Adamantium.WebGpu\Generated\*" LinkBase="Generated" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Adamantium.WebGpu\Generated\**" LinkBase="Generated" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <Target Name="PublishPage" AfterTargets="Build">

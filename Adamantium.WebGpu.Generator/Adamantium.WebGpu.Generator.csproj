@@ -13,4 +13,13 @@
     <None Update="webgpu.idl;page.idl;page.js" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- QuantumBinding from source or from its package: Directory.Build.props decides. -->
+  <ItemGroup Condition="'$(UseQuantumBindingSource)' == 'true'">
+    <ProjectReference Include="$(QuantumBindingDir)QuantumBinding.Generator\QuantumBinding.Generator.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseQuantumBindingSource)' != 'true'">
+    <PackageReference Include="QuantumBinding.Generator" Version="$(QuantumBindingVersion)" />
+  </ItemGroup>
+
 </Project>
