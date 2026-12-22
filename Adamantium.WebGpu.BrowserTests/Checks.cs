@@ -145,6 +145,24 @@ public sealed class Checks : IAsyncDisposable
         Expect((await ReadAsync(second, 4))[0] == 7, "the buffer made after it, with the number of the first");
     }
 
+    public Task WhatThePageFailedToMake_IsDisposedQuietly()
+    {
+        var queries = _device.CreateQuerySet(new GpuQuerySetDescriptor { Type = GpuQueryType.Timestamp, Count = 1 });
+        try
+        {
+            _gpu.Flush();
+            Expect(false, "timestamps were given by a device not asked for them");
+        }
+        catch (System.Runtime.InteropServices.JavaScript.JSException error)
+        {
+            Expect(error.Message.Contains("deviceCreateQuerySet"), error.Message);
+        }
+
+        queries.Dispose();
+        _gpu.Flush();
+        return Task.CompletedTask;
+    }
+
     public Task Nothing_WhereSomethingMayBe_IsNothing()
     {
         var encoder = _device.CreateCommandEncoder();

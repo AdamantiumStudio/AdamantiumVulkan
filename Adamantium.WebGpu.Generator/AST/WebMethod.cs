@@ -10,6 +10,10 @@ public sealed class WebMethod(WebMethodKind kind) : Method
 
     public string CommandName { get; set; }
 
+    public bool FreesMemory { get; set; }
+
+    public bool GivesBorrowed { get; set; }
+
     public bool IsCommand => ReturnType.GetKind() is WebTypeKind.Nothing or WebTypeKind.Object or WebTypeKind.Promise;
 
     public IEnumerable<WebParameter> WebParameters => Parameters.Cast<WebParameter>();

@@ -27,6 +27,10 @@ public sealed class WebGpuBindingGenerator(string outputPath) : QuantumBindingGe
     private static readonly string[] MadeEachFrame =
         ["GPUBindGroupEntry", "GPUBufferBinding", "GPURenderPassColorAttachment"];
 
+    private static readonly string[] FreeMemory = ["GPUBuffer.destroy", "GPUTexture.destroy", "GPUQuerySet.destroy"];
+
+    private static readonly string[] GiveBorrowed = ["GPUCanvasContext.getCurrentTexture"];
+
     public override void OnSetup(BindingOptions options)
     {
         string header = @$"
@@ -64,6 +68,10 @@ public sealed class WebGpuBindingGenerator(string outputPath) : QuantumBindingGe
     {
         // Events and exceptions, which a program does not make, and the members written by hand.
         context.AddPreGeneratorPass(new ExcludePass(Excluded),ExecutionPassKind.PerTranslationUnit);
+        context.AddPreGeneratorPass(new MarkMethodsPass(FreeMemory, method => method.FreesMemory = true),
+            ExecutionPassKind.PerTranslationUnit);
+        context.AddPreGeneratorPass(new MarkMethodsPass(GiveBorrowed, method => method.GivesBorrowed = true),
+            ExecutionPassKind.PerTranslationUnit);
         context.AddPreGeneratorPass(new SpanParametersPass(), ExecutionPassKind.PerTranslationUnit);
         context.AddPreGeneratorPass(new CheckMembersPass(), ExecutionPassKind.PerTranslationUnit);
 

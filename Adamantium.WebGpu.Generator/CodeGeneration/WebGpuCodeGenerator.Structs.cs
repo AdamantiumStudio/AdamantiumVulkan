@@ -72,7 +72,8 @@ public sealed partial class WebGpuCodeGenerator
         return member.MayBeAbsent && member.Type.IsValue() && member.Type is not NullableType ? type + "?" : type;
     }
 
-    private static string CheckZero(WebField field) => field.DefaultValue is null or "0"
+    private static string CheckZero(WebField field) =>
+        field.DefaultValue == null || field.DefaultValue == "0" && field.Type is not NullableType
         ? ""
         : throw new NotSupportedException($"{field.OriginalName} of a structure is {field.DefaultValue} by default, not 0.");
 
@@ -114,6 +115,13 @@ public sealed partial class WebGpuCodeGenerator
     {
         WriteLine($"public readonly struct {union.Name}");
         WriteOpenBraceAndIndent();
+        var unknown = union.Fields.FirstOrDefault(field => field.Type.GetKind() != WebTypeKind.Object &&
+            (!field.Type.IsValue() || field.Type.Unwrap().Declaration == null));
+        if (unknown != null)
+        {
+            throw new NotSupportedException($"{union.OriginalName}: the generator holds no {unknown.Type} in a union.");
+        }
+
         var parts = union.Fields.Select((field, i) => (Kind: i + 1, field.Type, Field: FieldOf(field.Type))).ToList();
         var values = parts.Where(part => part.Type.GetKind() != WebTypeKind.Object).ToList();
         WriteLine("private readonly int _kind;");

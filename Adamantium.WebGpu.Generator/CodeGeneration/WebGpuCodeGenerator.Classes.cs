@@ -93,7 +93,7 @@ public sealed partial class WebGpuCodeGenerator
     private void GenerateDisposal(IReadOnlyList<WebClass> parts)
     {
         var frees = parts.SelectMany(part => part.Methods.Cast<WebMethod>())
-            .FirstOrDefault(method => FreesMemory.Contains(method.CommandName));
+            .FirstOrDefault(method => method.FreesMemory);
         if (frees != null)
         {
             NewLine();

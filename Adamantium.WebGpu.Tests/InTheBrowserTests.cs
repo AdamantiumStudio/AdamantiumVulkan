@@ -13,6 +13,7 @@ public class InTheBrowserTests
         "AfterAScriptThatIsNotThere_AnotherIsLoaded",
         "MappedBytes_AreReadAgain_AndFromAnyOffset",
         "ACallThatFails_TakesNoOtherWithIt",
+        "WhatThePageFailedToMake_IsDisposedQuietly",
         "Nothing_WhereSomethingMayBe_IsNothing",
         "APropertyDisposed_IsGivenAnew_AndGoesWithItsOwner",
         "TheAdapter_TellsItsLimitsAndFeatures",

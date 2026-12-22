@@ -98,6 +98,9 @@ public sealed class WebIdlParser(WebIdlParserSettings settings) : IMetadataProvi
 
     private void DeclareDictionaries()
     {
+        var missing = settings.ValueTypes.FirstOrDefault(name => !_document.Dictionaries.ContainsKey(name));
+        if (missing != null) throw new FormatException($"{missing}, to be a structure, is no dictionary there.");
+
         foreach (var item in _document.Dictionaries.Values.Where(item => !_declared.ContainsKey(item.Name)))
         {
             Declare(item.Name, new WebStruct { IsValueType = settings.ValueTypes.Contains(item.Name) }, "dictdef-");
