@@ -111,6 +111,14 @@ namespace Adamantium.Vulkan.Spirv.Reflection
                     }
 
                     resourceDescription.Dimension = (ShaderResourceDimension)spvcType.GetImageDimension();
+                    if (resourceDescription.Type is Basetype.Image or Basetype.SampledImage)
+                    {
+                        resourceDescription.IsArrayedImage = spvcType.GetImageArrayed() != 0;
+                        resourceDescription.IsMultisampledImage = spvcType.GetImageMultisampled() != 0;
+                        resourceDescription.IsDepthImage = spvcType.GetImageIsDepth() != 0;
+                        resourceDescription.SampledType =
+                            compiler.GetTypeHandle(spvcType.GetImageSampledType()).GetBasetype();
+                    }
 
                     var membersCount = spvcType.GetNumMemberTypes();
                     for (uint k = 0; k < membersCount; ++k)
@@ -217,6 +225,10 @@ namespace Adamantium.Vulkan.Spirv.Reflection
             }
 
             disassembleResult.InputPatchSize = GetInputPatchSize();
+
+            // The built-in outputs, a position or a depth, are not among these.
+            lastResult = resources.GetResourceListForType(ResourceType.StageOutput, out var outputs, out _);
+            disassembleResult.OutputCount = (uint)outputs.Length;
             return disassembleResult;
         }
 

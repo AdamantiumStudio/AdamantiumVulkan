@@ -31,6 +31,14 @@ namespace Adamantium.Vulkan.Spirv.Reflection
 
         public ShaderResourceDimension Dimension { get; internal set; }
 
+        public bool IsArrayedImage { get; internal set; }
+
+        public bool IsMultisampledImage { get; internal set; }
+
+        public bool IsDepthImage { get; internal set; }
+
+        public Basetype SampledType { get; internal set; }
+
         /// <summary>What the shader does with the resource: read it, write it or both.</summary>
         public ShaderResourceAccess Access { get; internal set; }
 
