@@ -514,6 +514,23 @@ public sealed class Checks : IAsyncDisposable
         Expect((await ReadAsync(second, 4))[0] == 2, "the next buffer");
     }
 
+    public async Task MemoryOnTheGpu_IsFreedByDisposing()
+    {
+        var target = _device.CreateBuffer(new GpuBufferDescriptor
+        {
+            Size = Side * Side * 4, Usage = GpuBufferUsage.CopyDst | GpuBufferUsage.QueryResolve
+        });
+        var buffer = CreateBuffer<uint>([1], GpuBufferUsage.CopySrc);
+        var texture = CreateTarget();
+        var queries = _device.CreateQuerySet(new GpuQuerySetDescriptor { Type = GpuQueryType.Occlusion, Count = 1 });
+
+        await ExpectFreedAsync("a buffer", buffer, encoder => encoder.CopyBufferToBuffer(buffer, 0, target, 0, 4));
+        await ExpectFreedAsync("a texture", texture, encoder => encoder.CopyTextureToBuffer(
+            new GpuTexelCopyTextureInfo { Texture = texture },
+            new GpuTexelCopyBufferInfo { Buffer = target, BytesPerRow = Side * 4 }, new GpuExtent3D(Side, Side)));
+        await ExpectFreedAsync("a query set", queries, encoder => encoder.ResolveQuerySet(queries, 0, 1, target, 0));
+    }
+
     public async Task ACanvas_IsDrawnInto()
     {
         var context = _gpu.GetCanvasContext(_gpu.FindElement("#canvas"));
@@ -528,9 +545,10 @@ public sealed class Checks : IAsyncDisposable
         var encoder = _device.CreateCommandEncoder();
         encoder.BeginRenderPass(PassInto(shown)).End();
         var copy = CopyOut(encoder, shown);
+        shown.Dispose();
         _device.Queue.Submit(encoder.Finish());
 
-        ExpectPixel(await MapAsync(copy, (int)(Side * Side * 4)), 10, 10, Blue, "cleared");
+        ExpectPixel(await MapAsync(copy, (int)(Side * Side * 4)), 10, 10, Blue, "cleared, its texture let go of");
         context.Unconfigure();
         Expect(_gpu.FindElement("#missing") == null, "an element the page lacks");
     }
@@ -551,6 +569,18 @@ public sealed class Checks : IAsyncDisposable
     private static void Expect(bool condition, string what)
     {
         if (!condition) throw new InvalidOperationException("Not so: " + what);
+    }
+
+    private async Task ExpectFreedAsync(string what, GpuObject used, Action<GpuCommandEncoder> use)
+    {
+        // WebGPU refuses commands that use what is destroyed by the time they are submitted, not what was let go of.
+        var encoder = _device.CreateCommandEncoder();
+        use(encoder);
+        used.Dispose();
+        _device.PushErrorScope(GpuErrorFilter.Validation);
+        _device.Queue.Submit(encoder.Finish());
+        using var error = await _device.PopErrorScopeAsync();
+        Expect(error != null, $"{what} is freed");
     }
 
     private static void ExpectPixel(byte[] pixels, int x, int y, byte[] expected, string where)
@@ -641,7 +671,6 @@ public sealed class Checks : IAsyncDisposable
         var bytes = new byte[length];
         buffer.ReadMappedRange(bytes);
         buffer.Unmap();
-        buffer.Destroy();
         buffer.Dispose();
         return bytes;
     }

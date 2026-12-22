@@ -57,7 +57,7 @@ public sealed partial class GpuCanvasContext : GpuObject
     public GpuTexture GetCurrentTexture()
     {
         Commands.Begin(GpuCommand.CanvasContextGetCurrentTexture, this);
-        var created = new GpuTexture(Commands);
+        var created = new GpuTexture(Commands) { IsBorrowed = true };
         Commands.Write(created);
         Commands.End();
         return created;

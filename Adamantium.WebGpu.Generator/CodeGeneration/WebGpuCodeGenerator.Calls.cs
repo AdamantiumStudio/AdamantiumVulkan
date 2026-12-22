@@ -8,6 +8,10 @@ public sealed partial class WebGpuCodeGenerator
     private static readonly HashSet<string> SpentByCall =
         ["RenderPassEncoderEnd", "ComputePassEncoderEnd", "CommandEncoderFinish", "RenderBundleEncoderFinish"];
 
+    private static readonly HashSet<string> FreesMemory = ["BufferDestroy", "TextureDestroy", "QuerySetDestroy"];
+
+    private static readonly HashSet<string> GivesBorrowed = ["CanvasContextGetCurrentTexture"];
+
     private static int WordsOf(WebParameter parameter) =>
         ((IWebMember)parameter).MayBeAbsent ? 0 : parameter.Type.GetKind() switch
         {
@@ -113,7 +117,8 @@ public sealed partial class WebGpuCodeGenerator
         WriteLine($"Commands.Begin(GpuCommand.{call.CommandName}, this);");
         if (returns == WebTypeKind.Object)
         {
-            WriteLine($"var created = new {Print(call.ReturnType)}(Commands);");
+            WriteLine($"var created = new {Print(call.ReturnType)}(Commands)" +
+                      $"{(GivesBorrowed.Contains(call.CommandName) ? " { IsBorrowed = true }" : "")};");
             WriteLine("Commands.Write(created);");
         }
 

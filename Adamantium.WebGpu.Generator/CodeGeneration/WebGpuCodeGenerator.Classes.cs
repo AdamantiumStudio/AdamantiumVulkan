@@ -89,6 +89,14 @@ public sealed partial class WebGpuCodeGenerator
 
     private void GenerateDisposal(IReadOnlyList<WebClass> parts)
     {
+        var frees = parts.SelectMany(part => part.Methods.Cast<WebMethod>())
+            .FirstOrDefault(method => FreesMemory.Contains(method.CommandName));
+        if (frees != null)
+        {
+            NewLine();
+            WriteLine($"private protected override void FreeMemory() => {frees.Name}();");
+        }
+
         var objects = parts.SelectMany(part => part.ObjectProperties)
             .Where(property => property.Type.GetKind() == WebTypeKind.Object).ToList();
         var lists = ListsOf(parts).ToList();

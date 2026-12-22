@@ -30,6 +30,7 @@ public class InTheBrowserTests
         "AWrongShader_IsToldWithItsLine",
         "ACallThatFailsWhileWritten_LeavesNothingBehind",
         "ADisposedObject_IsRefused_AndItsNumberServesAnother",
+        "MemoryOnTheGpu_IsFreedByDisposing",
         "ACanvas_IsDrawnInto",
         "ADestroyedDevice_SaysItIsLost"
     ];

@@ -65,6 +65,8 @@ public sealed partial class GpuBuffer : GpuObject, IGpuObjectBase
             Commands.End();
         }
     }
+
+    private protected override void FreeMemory() => Destroy();
 }
 
 

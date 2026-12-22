@@ -44,6 +44,8 @@ public sealed partial class GpuQuerySet : GpuObject, IGpuObjectBase
             Commands.End();
         }
     }
+
+    private protected override void FreeMemory() => Destroy();
 }
 
 

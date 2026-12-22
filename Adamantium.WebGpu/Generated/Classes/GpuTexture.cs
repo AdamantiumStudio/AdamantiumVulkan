@@ -71,6 +71,8 @@ public sealed partial class GpuTexture : GpuObject, IGpuObjectBase
             Commands.End();
         }
     }
+
+    private protected override void FreeMemory() => Destroy();
 }
 
 

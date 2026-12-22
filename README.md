@@ -69,8 +69,9 @@ device.Queue.Submit(encoder.Finish());
 ```
 
 Names are the specification's own, `GPUBuffer` being `GpuBuffer` and `createBuffer` `CreateBuffer`. An object the page
-holds is let go of with `Dispose`; an encoder that ended and a command buffer that was submitted let go of themselves. It
-runs on the page's main thread, for an application of the `Microsoft.NET.Sdk.WebAssembly` SDK.
+holds is let go of with `Dispose`, which also frees the GPU memory of a buffer, a texture or a query set at once; the
+texture of a canvas is freed by the canvas. An encoder that ended and a command buffer that was submitted let go of
+themselves. It runs on the page's main thread, for an application of the `Microsoft.NET.Sdk.WebAssembly` SDK.
 
 ## Requirements
 
