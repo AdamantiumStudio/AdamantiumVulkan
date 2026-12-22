@@ -8,7 +8,7 @@ namespace Adamantium.Metal.Tests;
 
 /// <summary>A triangle drawn off screen by Metal 4 and read back: the compiler, a pipeline, an argument table, a residency
 /// set, a render pass and the queue all get what was meant, or the pixels say otherwise.</summary>
-[TestFixture]
+[TestFixture, Platform("MacOsX")]
 public unsafe class DrawingTests
 {
     private const int Size = 64;

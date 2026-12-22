@@ -9,7 +9,7 @@ using QuantumBinding.Utils;
 namespace Adamantium.Metal.Tests;
 
 /// <summary>What the bindings do around a call: text, arrays, errors, callbacks and who releases what.</summary>
-[TestFixture]
+[TestFixture, Platform("MacOsX")]
 public unsafe class BindingTests
 {
     private const string Shaders = """
