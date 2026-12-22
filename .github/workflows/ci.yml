@@ -3,7 +3,8 @@
 # bindings are not regenerated here: the generator needs an installed Vulkan SDK for the SPIR-V headers.
 # The tests draw on Linux with lavapipe, Mesa's Vulkan on the CPU, under the validation layer; the Windows and macOS
 # runners have no Vulkan driver, so there the tests that need a device are ignored and the rest run.
-# The WebGPU bindings are tested in the runner's own Chrome or Edge, and ignored where that has no WebGPU.
+# The WebGPU bindings are tested in the runner's own Chrome or Edge, on Windows and Linux with SwiftShader; on macOS the
+# tests are ignored if that has no WebGPU.
 name: CI
 
 on:
@@ -52,6 +53,19 @@ jobs:
 
       - name: Test
         run: dotnet test Adamantium.Vulkan.Tests/Adamantium.Vulkan.Tests.csproj -c Release --no-build
+
+      # SwiftShader draws for the browser too, not for WebGPU alone: without a GPU, Chrome's process that draws ends as
+      # soon as WebGPU draws into a canvas.
+      - name: WebGPU on the CPU
+        if: runner.os != 'macOS'
+        shell: bash
+        run: |
+          arguments="--use-webgpu-adapter=swiftshader --use-angle=swiftshader --enable-unsafe-swiftshader"
+          if [ "$RUNNER_OS" = Linux ]; then
+            arguments="$arguments --no-sandbox --enable-features=Vulkan --use-vulkan=swiftshader"
+          fi
+          echo "ADAMANTIUM_WEBGPU_TESTS_BROWSER_ARGUMENTS=$arguments" >> "$GITHUB_ENV"
+          echo "ADAMANTIUM_WEBGPU_TESTS_NEED_A_BROWSER=1" >> "$GITHUB_ENV"
 
       - name: Test WebGPU
         run: dotnet test Adamantium.WebGpu.Tests/Adamantium.WebGpu.Tests.csproj -c Release --no-build

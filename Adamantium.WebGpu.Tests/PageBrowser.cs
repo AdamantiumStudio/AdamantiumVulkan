@@ -6,6 +6,7 @@ namespace Adamantium.WebGpu.Tests;
 internal sealed class PageBrowser : IDisposable
 {
     private const string Chosen = "ADAMANTIUM_WEBGPU_TESTS_BROWSER";
+    private const string MoreArguments = "ADAMANTIUM_WEBGPU_TESTS_BROWSER_ARGUMENTS";
 
     private readonly Process _process;
     private readonly string _profile;
@@ -35,15 +36,9 @@ internal sealed class PageBrowser : IDisposable
             "--headless=new", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--mute-audio",
             $"--user-data-dir={profile}", "--enable-unsafe-webgpu"
         ];
+        var more = Environment.GetEnvironmentVariable(MoreArguments) ?? "";
         foreach (var argument in arguments) start.ArgumentList.Add(argument);
-        if (OperatingSystem.IsLinux())
-        {
-            // A build machine has no GPU: Chrome's own Vulkan on the CPU stands in.
-            start.ArgumentList.Add("--no-sandbox");
-            start.ArgumentList.Add("--enable-features=Vulkan");
-            start.ArgumentList.Add("--use-webgpu-adapter=swiftshader");
-        }
-
+        foreach (var argument in more.Split(' ', StringSplitOptions.RemoveEmptyEntries)) start.ArgumentList.Add(argument);
         start.ArgumentList.Add(address);
         var process = Process.Start(start);
         process.BeginErrorReadLine();
