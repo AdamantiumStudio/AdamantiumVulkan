@@ -29,7 +29,7 @@ if ($LASTEXITCODE) { throw "cmake configure failed" }
 if ($LASTEXITCODE) { throw "cmake build failed" }
 
 # Stage the shim + Slang runtime + its language server under runtimes\win-x64\native, which the C# project packs as it
-# is. All from one Slang build: slangd loads the same slang-compiler.dll the bindings do. The 2026.17 SDK no longer
+# is. All from one Slang build: slangd loads the same slang-compiler.dll the bindings do. Slang no longer
 # ships slangd.dll - slangd.exe imports slang-compiler.dll itself.
 $stage = Join-Path $project "runtimes\win-x64\native"
 New-Item -ItemType Directory -Force $stage | Out-Null
