@@ -14,7 +14,7 @@ namespace Adamantium.WebGpu;
 ///<summary>
 /// WebGPU's GPURenderPassColorAttachment: https://www.w3.org/TR/webgpu/#dictdef-gpurenderpasscolorattachment
 ///</summary>
-public sealed class GpuRenderPassColorAttachment
+public struct GpuRenderPassColorAttachment
 {
     public required GpuTextureOrTextureView View { get; set; }
 
@@ -28,7 +28,7 @@ public sealed class GpuRenderPassColorAttachment
 
     public required GpuStoreOp StoreOp { get; set; }
 
-    internal void Write(GpuCommandStream commands)
+    internal readonly void Write(GpuCommandStream commands)
     {
         View.Write(commands);
         if (commands.WritePresence(DepthSlice.HasValue))

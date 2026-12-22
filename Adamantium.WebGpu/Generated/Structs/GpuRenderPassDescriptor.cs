@@ -16,7 +16,7 @@ namespace Adamantium.WebGpu;
 ///</summary>
 public sealed class GpuRenderPassDescriptor : GpuObjectDescriptorBase
 {
-    public required IReadOnlyList<GpuRenderPassColorAttachment> ColorAttachments { get; set; }
+    public required ReadOnlyMemory<GpuRenderPassColorAttachment?> ColorAttachments { get; set; }
 
     public GpuRenderPassDepthStencilAttachment DepthStencilAttachment { get; set; }
 
@@ -29,14 +29,12 @@ public sealed class GpuRenderPassDescriptor : GpuObjectDescriptorBase
     internal override void Write(GpuCommandStream commands)
     {
         base.Write(commands);
-        if (commands.WriteCount(ColorAttachments) > 0)
+        commands.Write(ColorAttachments.Length);
+        foreach (ref readonly var item in ColorAttachments.Span)
         {
-            foreach (var item in ColorAttachments)
+            if (commands.WritePresence(item.HasValue))
             {
-                if (commands.WritePresence(item != null))
-                {
-                    item.Write(commands);
-                }
+                item.Value.Write(commands);
             }
         }
         if (commands.WritePresence(DepthStencilAttachment != null))

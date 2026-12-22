@@ -63,13 +63,16 @@ public sealed partial class WebGpuCodeGenerator
     private List<Class> DerivedFrom(Declaration declaration) =>
         CurrentTranslationUnit.Classes.Where(item => item.ExtendedFrom == declaration).ToList();
 
+    private string PrintRead(BindingType list) => $"IReadOnlyList<{Print(list.GetElement())}>";
+
     private static IEnumerable<Property> ListsOf(IEnumerable<WebClass> parts) =>
         parts.SelectMany(part => part.PlainProperties).Where(item => item.Type.GetKind() == WebTypeKind.List);
 
     private void GenerateObjectFields(WebClass owner, IReadOnlyList<WebClass> parts)
     {
-        var fields = parts.SelectMany(part => part.ObjectProperties).Concat(ListsOf(parts))
+        var fields = parts.SelectMany(part => part.ObjectProperties)
             .Select(property => $"private {Print(property.Type)} _{property.OriginalName};").ToList();
+        fields.AddRange(ListsOf(parts).Select(list => $"private {PrintRead(list.Type)} _{list.OriginalName};"));
         if (owner.IsSetOfNames) fields.Add("private IReadOnlySet<string> _names;");
         foreach (var field in fields) WriteLine(field);
         if (fields.Count > 0) NewLine();
@@ -89,6 +92,14 @@ public sealed partial class WebGpuCodeGenerator
 
     private void GenerateDisposal(IReadOnlyList<WebClass> parts)
     {
+        var frees = parts.SelectMany(part => part.Methods.Cast<WebMethod>())
+            .FirstOrDefault(method => method.FreesMemory);
+        if (frees != null)
+        {
+            NewLine();
+            WriteLine($"private protected override void FreeMemory() => {frees.Name}();");
+        }
+
         var objects = parts.SelectMany(part => part.ObjectProperties)
             .Where(property => property.Type.GetKind() == WebTypeKind.Object).ToList();
         var lists = ListsOf(parts).ToList();
@@ -117,7 +128,7 @@ public sealed partial class WebGpuCodeGenerator
         NewLine();
         if (type.GetKind() == WebTypeKind.List)
         {
-            WriteLine($"public {printed} {property.Name} => _{original} ??= " +
+            WriteLine($"public {PrintRead(type)} {property.Name} => _{original} ??= " +
                       $"Commands.ReadObjects(this, \"{original}\", {MakerOf(type.GetElement())});");
             return;
         }

@@ -18,18 +18,16 @@ public sealed class GpuBindGroupDescriptor : GpuObjectDescriptorBase
 {
     public required GpuBindGroupLayout Layout { get; set; }
 
-    public required IReadOnlyList<GpuBindGroupEntry> Entries { get; set; }
+    public required ReadOnlyMemory<GpuBindGroupEntry> Entries { get; set; }
 
     internal override void Write(GpuCommandStream commands)
     {
         base.Write(commands);
         commands.WriteNeeded(Layout);
-        if (commands.WriteCount(Entries) > 0)
+        commands.Write(Entries.Length);
+        foreach (ref readonly var item in Entries.Span)
         {
-            foreach (var item in Entries)
-            {
-                item.Write(commands);
-            }
+            item.Write(commands);
         }
     }
 }

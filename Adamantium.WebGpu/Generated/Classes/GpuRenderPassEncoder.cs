@@ -73,7 +73,7 @@ public sealed partial class GpuRenderPassEncoder : GpuObject, IGpuObjectBase, IG
     {
         Commands.Begin(GpuCommand.RenderPassEncoderExecuteBundles, this);
         Commands.Write(bundles.Length);
-        foreach (var item in bundles)
+        foreach (ref readonly var item in bundles)
         {
             Commands.WriteNeeded(item);
         }

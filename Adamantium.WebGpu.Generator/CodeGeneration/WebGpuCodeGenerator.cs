@@ -110,9 +110,8 @@ public sealed partial class WebGpuCodeGenerator : CSharpCodeGenerator
 
     private void WriteList(string commands, string value, BindingType element, bool isArgument)
     {
-        WriteLine(isArgument ? $"{commands}.Write({value}.Length);" : $"if ({commands}.WriteCount({value}) > 0)");
-        if (!isArgument) WriteOpenBraceAndIndent();
-        WriteLine($"foreach (var item in {value})");
+        WriteLine($"{commands}.Write({value}.Length);");
+        WriteLine($"foreach (ref readonly var item in {value}{(isArgument ? "" : ".Span")})");
         WriteOpenBraceAndIndent();
         if (element is NullableType && element.GetKind() != WebTypeKind.Object)
         {
@@ -124,7 +123,6 @@ public sealed partial class WebGpuCodeGenerator : CSharpCodeGenerator
         }
 
         UnindentAndWriteCloseBrace();
-        if (!isArgument) UnindentAndWriteCloseBrace();
     }
 
     private void WriteMap(string commands, string value, BindingType element)

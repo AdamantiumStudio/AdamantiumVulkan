@@ -14,13 +14,13 @@ namespace Adamantium.WebGpu;
 ///<summary>
 /// WebGPU's GPUBindGroupEntry: https://www.w3.org/TR/webgpu/#dictdef-gpubindgroupentry
 ///</summary>
-public sealed class GpuBindGroupEntry
+public struct GpuBindGroupEntry
 {
     public required uint Binding { get; set; }
 
     public required GpuBindingResource Resource { get; set; }
 
-    internal void Write(GpuCommandStream commands)
+    internal readonly void Write(GpuCommandStream commands)
     {
         commands.Write(Binding);
         Resource.Write(commands);

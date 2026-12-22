@@ -17,31 +17,24 @@ namespace Adamantium.WebGpu;
 public readonly struct GpuTextureOrTextureView
 {
     private readonly int _kind;
-    private readonly object _value;
+    private readonly GpuObject _object;
 
-    private GpuTextureOrTextureView(int kind, object value)
+    private GpuTextureOrTextureView(int kind, GpuObject value)
     {
         _kind = kind;
-        _value = value;
+        _object = value;
     }
 
     public static implicit operator GpuTextureOrTextureView(GpuTexture value) => new(1, value);
 
     public static implicit operator GpuTextureOrTextureView(GpuTextureView value) => new(2, value);
 
-    internal bool IsNull => _value == null;
+    internal bool IsNull => _object == null;
 
     internal void Write(GpuCommandStream commands)
     {
         commands.Write(_kind);
-        switch (_value)
-        {
-            case GpuObject value:
-                commands.Write(value);
-                break;
-            default:
-                throw new ArgumentNullException(nameof(GpuTextureOrTextureView));
-        }
+        commands.WriteNeeded(_object, nameof(GpuTextureOrTextureView));
     }
 }
 

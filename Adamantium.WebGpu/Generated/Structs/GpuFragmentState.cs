@@ -16,19 +16,17 @@ namespace Adamantium.WebGpu;
 ///</summary>
 public sealed class GpuFragmentState : GpuProgrammableStage
 {
-    public required IReadOnlyList<GpuColorTargetState> Targets { get; set; }
+    public required ReadOnlyMemory<GpuColorTargetState> Targets { get; set; }
 
     internal override void Write(GpuCommandStream commands)
     {
         base.Write(commands);
-        if (commands.WriteCount(Targets) > 0)
+        commands.Write(Targets.Length);
+        foreach (ref readonly var item in Targets.Span)
         {
-            foreach (var item in Targets)
+            if (commands.WritePresence(item != null))
             {
-                if (commands.WritePresence(item != null))
-                {
-                    item.Write(commands);
-                }
+                item.Write(commands);
             }
         }
     }

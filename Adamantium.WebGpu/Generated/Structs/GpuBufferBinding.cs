@@ -14,15 +14,15 @@ namespace Adamantium.WebGpu;
 ///<summary>
 /// WebGPU's GPUBufferBinding: https://www.w3.org/TR/webgpu/#dictdef-gpubufferbinding
 ///</summary>
-public sealed class GpuBufferBinding
+public struct GpuBufferBinding
 {
     public required GpuBuffer Buffer { get; set; }
 
-    public ulong Offset { get; set; } = 0;
+    public ulong Offset { get; set; }
 
     public ulong? Size { get; set; }
 
-    internal void Write(GpuCommandStream commands)
+    internal readonly void Write(GpuCommandStream commands)
     {
         commands.WriteNeeded(Buffer);
         commands.Write(Offset);

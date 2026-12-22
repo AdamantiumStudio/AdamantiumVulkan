@@ -132,7 +132,8 @@ public sealed class WebGpuScriptGenerator(ProcessingContext context, IEnumerable
         var returns = call.ReturnType.GetKind();
         var isObject = returns == WebTypeKind.Object;
         var target = isObject ? "const self = object(), id = int(); " : "";
-        var self = isObject ? "self" : "object()";
+        // What the page failed to make, and said so, is disposed as everything else is.
+        var self = isObject ? "self" : call.FreesMemory ? "object()?" : "object()";
         if (call.Kind == WebMethodKind.Get)
         {
             return isObject

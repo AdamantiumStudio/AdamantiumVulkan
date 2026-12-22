@@ -28,7 +28,7 @@ public sealed partial class GpuQueue : GpuObject, IGpuObjectBase
     {
         Commands.Begin(GpuCommand.QueueSubmit, this);
         Commands.Write(commandBuffers.Length);
-        foreach (var item in commandBuffers)
+        foreach (ref readonly var item in commandBuffers)
         {
             Commands.WriteNeeded(item);
         }

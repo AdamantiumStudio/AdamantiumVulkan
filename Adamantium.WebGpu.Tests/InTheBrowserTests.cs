@@ -13,6 +13,7 @@ public class InTheBrowserTests
         "AfterAScriptThatIsNotThere_AnotherIsLoaded",
         "MappedBytes_AreReadAgain_AndFromAnyOffset",
         "ACallThatFails_TakesNoOtherWithIt",
+        "WhatThePageFailedToMake_IsDisposedQuietly",
         "Nothing_WhereSomethingMayBe_IsNothing",
         "APropertyDisposed_IsGivenAnew_AndGoesWithItsOwner",
         "TheAdapter_TellsItsLimitsAndFeatures",
@@ -30,6 +31,8 @@ public class InTheBrowserTests
         "AWrongShader_IsToldWithItsLine",
         "ACallThatFailsWhileWritten_LeavesNothingBehind",
         "ADisposedObject_IsRefused_AndItsNumberServesAnother",
+        "MemoryOnTheGpu_IsFreedByDisposing",
+        "CallsAndTheirLists_LeaveNoGarbage",
         "ACanvas_IsDrawnInto",
         "ADestroyedDevice_SaysItIsLost"
     ];

@@ -40,8 +40,8 @@ dotnet add package Adamantium.Vulkan.Loader
 
 WebGPU in a browser is reached from JavaScript alone, so `Adamantium.WebGpu` has two halves, both generated: the classes
 a C# program uses, and a script that makes the calls. What C# calls is written into memory and made by the script in one
-go when a queue is submitted to, so a frame does not cross into JavaScript for each draw. The script comes inside the
-assembly.
+go when a queue is submitted to, so a frame does not cross into JavaScript for each draw. Writing leaves no garbage:
+arrays go in as spans and memory, and what a frame makes many of is a structure. The script comes inside the assembly.
 
 ```csharp
 var gpu = await Gpu.OpenAsync();                    // null where the browser has no WebGPU
@@ -54,13 +54,13 @@ using var frame = context.GetCurrentTexture();
 var encoder = device.CreateCommandEncoder();
 var pass = encoder.BeginRenderPass(new GpuRenderPassDescriptor
 {
-    ColorAttachments =
-    [
+    ColorAttachments = new GpuRenderPassColorAttachment?[]
+    {
         new GpuRenderPassColorAttachment
         {
             View = frame, ClearValue = new GpuColor(0, 0, 0, 1), LoadOp = GpuLoadOp.Clear, StoreOp = GpuStoreOp.Store
         }
-    ]
+    }
 });
 pass.SetPipeline(pipeline);
 pass.Draw(3);
@@ -69,8 +69,9 @@ device.Queue.Submit(encoder.Finish());
 ```
 
 Names are the specification's own, `GPUBuffer` being `GpuBuffer` and `createBuffer` `CreateBuffer`. An object the page
-holds is let go of with `Dispose`; an encoder that ended and a command buffer that was submitted let go of themselves. It
-runs on the page's main thread, for an application of the `Microsoft.NET.Sdk.WebAssembly` SDK.
+holds is let go of with `Dispose`, which also frees the GPU memory of a buffer, a texture or a query set at once; the
+texture of a canvas is freed by the canvas. An encoder that ended and a command buffer that was submitted let go of
+themselves. It runs on the page's main thread, for an application of the `Microsoft.NET.Sdk.WebAssembly` SDK.
 
 ## Requirements
 

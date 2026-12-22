@@ -2,8 +2,8 @@ using System;
 
 namespace Adamantium.WebGpu;
 
-/// <summary>An object the page holds for C#. Disposing it lets the page forget it, and those it gave as its properties;
-/// what a buffer or a texture takes on the GPU is freed at once by its Destroy.</summary>
+/// <summary>An object the page holds for C#. Disposing it lets the page forget it, and those it gave as its properties,
+/// and frees at once what a buffer, a texture or a query set takes on the GPU; a canvas frees its texture itself.</summary>
 public abstract class GpuObject : IDisposable
 {
     private int _id;
@@ -19,6 +19,8 @@ public abstract class GpuObject : IDisposable
     }
 
     public bool IsDisposed => _id == 0;
+
+    internal bool IsBorrowed { get; init; }
 
     internal GpuCommandStream Commands { get; }
 
@@ -36,8 +38,13 @@ public abstract class GpuObject : IDisposable
         if (_id == 0) return;
 
         DisposeProperties();
+        if (!IsBorrowed) FreeMemory();
         Commands.Release(this);
         _id = 0;
+    }
+
+    private protected virtual void FreeMemory()
+    {
     }
 
     private protected virtual void DisposeProperties()

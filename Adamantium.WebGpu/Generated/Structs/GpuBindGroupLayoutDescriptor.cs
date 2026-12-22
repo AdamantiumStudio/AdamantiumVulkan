@@ -16,17 +16,15 @@ namespace Adamantium.WebGpu;
 ///</summary>
 public sealed class GpuBindGroupLayoutDescriptor : GpuObjectDescriptorBase
 {
-    public required IReadOnlyList<GpuBindGroupLayoutEntry> Entries { get; set; }
+    public required ReadOnlyMemory<GpuBindGroupLayoutEntry> Entries { get; set; }
 
     internal override void Write(GpuCommandStream commands)
     {
         base.Write(commands);
-        if (commands.WriteCount(Entries) > 0)
+        commands.Write(Entries.Length);
+        foreach (ref readonly var item in Entries.Span)
         {
-            foreach (var item in Entries)
-            {
-                item.Write(commands);
-            }
+            item.Write(commands);
         }
     }
 }

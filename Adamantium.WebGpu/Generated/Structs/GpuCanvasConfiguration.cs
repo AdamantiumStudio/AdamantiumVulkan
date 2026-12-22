@@ -22,7 +22,7 @@ public sealed class GpuCanvasConfiguration
 
     public GpuTextureUsage Usage { get; set; } = (GpuTextureUsage)0x10;
 
-    public IReadOnlyList<GpuTextureFormat> ViewFormats { get; set; } = [];
+    public ReadOnlyMemory<GpuTextureFormat> ViewFormats { get; set; }
 
     public PredefinedColorSpace ColorSpace { get; set; } = PredefinedColorSpace.Srgb;
 
@@ -35,12 +35,10 @@ public sealed class GpuCanvasConfiguration
         commands.WriteNeeded(Device);
         commands.Write((int)Format);
         commands.Write((uint)Usage);
-        if (commands.WriteCount(ViewFormats) > 0)
+        commands.Write(ViewFormats.Length);
+        foreach (ref readonly var item in ViewFormats.Span)
         {
-            foreach (var item in ViewFormats)
-            {
-                commands.Write((int)item);
-            }
+            commands.Write((int)item);
         }
         commands.Write((int)ColorSpace);
         if (commands.WritePresence(ToneMapping != null))

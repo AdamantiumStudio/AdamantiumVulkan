@@ -14,7 +14,7 @@ public sealed class WebTypePrinter(BindingOptions options)
         customType.Declaration?.Name ?? PageObject;
 
     public override TypePrinterResult VisitArrayType(ArrayType array) =>
-        $"IReadOnlyList<{array.ElementType.Visit(this)}>";
+        $"ReadOnlyMemory<{array.ElementType.Visit(this)}>";
 
     public override TypePrinterResult VisitPointerType(PointerType pointer) =>
         $"ReadOnlySpan<{pointer.Pointee.Visit(this)}>";

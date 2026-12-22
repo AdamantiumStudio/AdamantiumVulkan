@@ -113,7 +113,8 @@ public sealed partial class WebGpuCodeGenerator
         WriteLine($"Commands.Begin(GpuCommand.{call.CommandName}, this);");
         if (returns == WebTypeKind.Object)
         {
-            WriteLine($"var created = new {Print(call.ReturnType)}(Commands);");
+            WriteLine($"var created = new {Print(call.ReturnType)}(Commands)" +
+                      $"{(call.GivesBorrowed ? " { IsBorrowed = true }" : "")};");
             WriteLine("Commands.Write(created);");
         }
 

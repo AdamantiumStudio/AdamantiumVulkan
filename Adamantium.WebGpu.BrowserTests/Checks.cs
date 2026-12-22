@@ -145,13 +145,28 @@ public sealed class Checks : IAsyncDisposable
         Expect((await ReadAsync(second, 4))[0] == 7, "the buffer made after it, with the number of the first");
     }
 
+    public Task WhatThePageFailedToMake_IsDisposedQuietly()
+    {
+        var queries = _device.CreateQuerySet(new GpuQuerySetDescriptor { Type = GpuQueryType.Timestamp, Count = 1 });
+        try
+        {
+            _gpu.Flush();
+            Expect(false, "timestamps were given by a device not asked for them");
+        }
+        catch (System.Runtime.InteropServices.JavaScript.JSException error)
+        {
+            Expect(error.Message.Contains("deviceCreateQuerySet"), error.Message);
+        }
+
+        queries.Dispose();
+        _gpu.Flush();
+        return Task.CompletedTask;
+    }
+
     public Task Nothing_WhereSomethingMayBe_IsNothing()
     {
-        GpuTexture none = null;
         var encoder = _device.CreateCommandEncoder();
-        var descriptor = PassInto(CreateTarget());
-        descriptor.ColorAttachments[0].ResolveTarget = none;
-        encoder.BeginRenderPass(descriptor).End();
+        encoder.BeginRenderPass(PassInto(CreateTarget(), resolved: null)).End();
         _device.Queue.Submit(encoder.Finish());
         _device.Label = null;
         Expect(_device.Label == "", _device.Label);
@@ -224,26 +239,26 @@ public sealed class Checks : IAsyncDisposable
             Vertex = new GpuVertexState
             {
                 Module = module,
-                Buffers =
-                [
+                Buffers = new[]
+                {
                     new GpuVertexBufferLayout
                     {
                         ArrayStride = 12,
-                        Attributes =
-                        [
+                        Attributes = new[]
+                        {
                             new GpuVertexAttribute
                             {
                                 Format = GpuVertexFormat.Float32x3, Offset = 0, ShaderLocation = 0
                             }
-                        ]
+                        }
                     }
-                ]
+                }
             },
             Fragment = new GpuFragmentState
             {
                 Module = module,
-                Targets =
-                [
+                Targets = new[]
+                {
                     new GpuColorTargetState
                     {
                         Format = GpuTextureFormat.Rgba8Unorm,
@@ -256,7 +271,7 @@ public sealed class Checks : IAsyncDisposable
                             Alpha = new GpuBlendComponent()
                         }
                     }
-                ]
+                }
             },
             DepthStencil = new GpuDepthStencilState
             {
@@ -276,8 +291,7 @@ public sealed class Checks : IAsyncDisposable
         var vertexBuffer = CreateBuffer<float>(vertices, GpuBufferUsage.Vertex);
         var indexBuffer = CreateBuffer<ushort>(indices, GpuBufferUsage.Index);
         var encoder = _device.CreateCommandEncoder();
-        var descriptor = PassInto(samples.CreateView());
-        descriptor.ColorAttachments[0].ResolveTarget = target;
+        var descriptor = PassInto(samples.CreateView(), target);
         descriptor.DepthStencilAttachment = new GpuRenderPassDepthStencilAttachment
         {
             View = depth, DepthClearValue = 0, DepthLoadOp = GpuLoadOp.Clear, DepthStoreOp = GpuStoreOp.Discard,
@@ -304,20 +318,20 @@ public sealed class Checks : IAsyncDisposable
         MemoryMarshal.Cast<byte, float>(colors.AsSpan(step))[3] = 1;
         var layout = _device.CreateBindGroupLayout(new GpuBindGroupLayoutDescriptor
         {
-            Entries =
-            [
+            Entries = new[]
+            {
                 new GpuBindGroupLayoutEntry
                 {
                     Binding = 0, Visibility = GpuShaderStage.Fragment,
                     Buffer = new GpuBufferBindingLayout { HasDynamicOffset = true }
                 }
-            ]
+            }
         });
         var group = _device.CreateBindGroup(new GpuBindGroupDescriptor
         {
             Layout = layout,
-            Entries =
-            [
+            Entries = new[]
+            {
                 new GpuBindGroupEntry
                 {
                     Binding = 0,
@@ -326,7 +340,7 @@ public sealed class Checks : IAsyncDisposable
                         Buffer = CreateBuffer<byte>(colors, GpuBufferUsage.Uniform), Size = 16
                     }
                 }
-            ]
+            }
         });
         var code = Triangle.Replace("vec4f(0, 1, 0, 1)", "color") +
                    "\n@group(0) @binding(0) var<uniform> color: vec4f;";
@@ -366,7 +380,7 @@ public sealed class Checks : IAsyncDisposable
         var group = _device.CreateBindGroup(new GpuBindGroupDescriptor
         {
             Layout = pipeline.GetBindGroupLayout(0),
-            Entries = [new GpuBindGroupEntry { Binding = 0, Resource = numbers }]
+            Entries = new[] { new GpuBindGroupEntry { Binding = 0, Resource = numbers } }
         });
         var encoder = _device.CreateCommandEncoder();
         var pass = encoder.BeginComputePass();
@@ -385,7 +399,7 @@ public sealed class Checks : IAsyncDisposable
     {
         var recorder = _device.CreateRenderBundleEncoder(new GpuRenderBundleEncoderDescriptor
         {
-            ColorFormats = [GpuTextureFormat.Rgba8Unorm]
+            ColorFormats = new GpuTextureFormat?[] { GpuTextureFormat.Rgba8Unorm }
         });
         recorder.SetPipeline(CreatePipeline(Triangle, []));
         recorder.Draw(3);
@@ -484,8 +498,8 @@ public sealed class Checks : IAsyncDisposable
         {
             _device.CreateBindGroup(new GpuBindGroupDescriptor
             {
-                Layout = _device.CreateBindGroupLayout(new GpuBindGroupLayoutDescriptor { Entries = [] }),
-                Entries = [new GpuBindGroupEntry { Binding = 0, Resource = default }]
+                Layout = _device.CreateBindGroupLayout(new GpuBindGroupLayoutDescriptor { Entries = default }),
+                Entries = new[] { new GpuBindGroupEntry { Binding = 0, Resource = default } }
             });
             Expect(false, "a resource that is none was taken");
         }
@@ -514,6 +528,77 @@ public sealed class Checks : IAsyncDisposable
         Expect((await ReadAsync(second, 4))[0] == 2, "the next buffer");
     }
 
+    public async Task MemoryOnTheGpu_IsFreedByDisposing()
+    {
+        var target = _device.CreateBuffer(new GpuBufferDescriptor
+        {
+            Size = Side * Side * 4, Usage = GpuBufferUsage.CopyDst | GpuBufferUsage.QueryResolve
+        });
+        var buffer = CreateBuffer<uint>([1], GpuBufferUsage.CopySrc);
+        var texture = CreateTarget();
+        var queries = _device.CreateQuerySet(new GpuQuerySetDescriptor { Type = GpuQueryType.Occlusion, Count = 1 });
+
+        await ExpectFreedAsync("a buffer", buffer, encoder => encoder.CopyBufferToBuffer(buffer, 0, target, 0, 4));
+        await ExpectFreedAsync("a texture", texture, encoder => encoder.CopyTextureToBuffer(
+            new GpuTexelCopyTextureInfo { Texture = texture },
+            new GpuTexelCopyBufferInfo { Buffer = target, BytesPerRow = Side * 4 }, new GpuExtent3D(Side, Side)));
+        await ExpectFreedAsync("a query set", queries, encoder => encoder.ResolveQuerySet(queries, 0, 1, target, 0));
+    }
+
+    public Task CallsAndTheirLists_LeaveNoGarbage()
+    {
+        var buffer = CreateBuffer<byte>(new byte[256], GpuBufferUsage.Uniform);
+        var entries = new GpuBindGroupEntry[8];
+        var bindings = new GpuBindGroupLayoutEntry[entries.Length];
+        for (var i = 0; i < bindings.Length; i++)
+        {
+            bindings[i] = new GpuBindGroupLayoutEntry
+            {
+                Binding = (uint)i, Visibility = GpuShaderStage.Fragment, Buffer = new GpuBufferBindingLayout()
+            };
+        }
+
+        var full = new GpuBindGroupDescriptor
+        {
+            Layout = _device.CreateBindGroupLayout(new GpuBindGroupLayoutDescriptor { Entries = bindings }),
+            Entries = entries
+        };
+        var empty = new GpuBindGroupDescriptor
+        {
+            Layout = _device.CreateBindGroupLayout(new GpuBindGroupLayoutDescriptor { Entries = default }),
+            Entries = default
+        };
+        var pipeline = CreatePipeline(Triangle, default);
+        var encoder = _device.CreateCommandEncoder();
+        var pass = encoder.BeginRenderPass(PassInto(CreateTarget()));
+
+        var draws = MeasureGarbage(() =>
+        {
+            pass.SetPipeline(pipeline);
+            pass.SetViewport(0, 0, Side, Side, 0, 1);
+            pass.Draw(3);
+        });
+        var alone = MeasureGarbage(() => _device.CreateBindGroup(empty));
+        var filled = MeasureGarbage(() =>
+        {
+            for (var i = 0; i < entries.Length; i++)
+            {
+                entries[i] = new GpuBindGroupEntry
+                {
+                    Binding = (uint)i, Resource = new GpuBufferBinding { Buffer = buffer, Size = 16 }
+                };
+            }
+
+            _device.CreateBindGroup(full);
+        });
+
+        pass.End();
+
+        Expect(draws == 0, $"a draw leaves {draws} bytes");
+        Expect(filled == alone, $"a group leaves {alone} bytes, one of {entries.Length} buffers {filled}");
+        return Task.CompletedTask;
+    }
+
     public async Task ACanvas_IsDrawnInto()
     {
         var context = _gpu.GetCanvasContext(_gpu.FindElement("#canvas"));
@@ -528,9 +613,10 @@ public sealed class Checks : IAsyncDisposable
         var encoder = _device.CreateCommandEncoder();
         encoder.BeginRenderPass(PassInto(shown)).End();
         var copy = CopyOut(encoder, shown);
+        shown.Dispose();
         _device.Queue.Submit(encoder.Finish());
 
-        ExpectPixel(await MapAsync(copy, (int)(Side * Side * 4)), 10, 10, Blue, "cleared");
+        ExpectPixel(await MapAsync(copy, (int)(Side * Side * 4)), 10, 10, Blue, "cleared, its texture let go of");
         context.Unconfigure();
         Expect(_gpu.FindElement("#missing") == null, "an element the page lacks");
     }
@@ -553,21 +639,43 @@ public sealed class Checks : IAsyncDisposable
         if (!condition) throw new InvalidOperationException("Not so: " + what);
     }
 
+    private static long MeasureGarbage(Action call)
+    {
+        const int times = 200;
+        call();
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        for (var i = 0; i < times; i++) call();
+        return (GC.GetAllocatedBytesForCurrentThread() - before) / times;
+    }
+
+    private async Task ExpectFreedAsync(string what, GpuObject used, Action<GpuCommandEncoder> use)
+    {
+        // WebGPU refuses commands that use what is destroyed by the time they are submitted, not what was let go of.
+        var encoder = _device.CreateCommandEncoder();
+        use(encoder);
+        used.Dispose();
+        _device.PushErrorScope(GpuErrorFilter.Validation);
+        _device.Queue.Submit(encoder.Finish());
+        using var error = await _device.PopErrorScopeAsync();
+        Expect(error != null, $"{what} is freed");
+    }
+
     private static void ExpectPixel(byte[] pixels, int x, int y, byte[] expected, string where)
     {
         var pixel = pixels.AsSpan((int)(y * Side + x) * 4, 4);
         Expect(pixel.SequenceEqual(expected), $"{where}: ({string.Join(", ", pixel.ToArray())})");
     }
 
-    private static GpuRenderPassDescriptor PassInto(GpuTextureOrTextureView view) => new()
+    private static GpuRenderPassDescriptor PassInto(GpuTextureOrTextureView view, GpuTexture resolved = null) => new()
     {
-        ColorAttachments =
-        [
+        ColorAttachments = new GpuRenderPassColorAttachment?[]
+        {
             new GpuRenderPassColorAttachment
             {
-                View = view, ClearValue = new GpuColor(0, 0, 1, 1), LoadOp = GpuLoadOp.Clear, StoreOp = GpuStoreOp.Store
+                View = view, ResolveTarget = resolved, ClearValue = new GpuColor(0, 0, 1, 1),
+                LoadOp = GpuLoadOp.Clear, StoreOp = GpuStoreOp.Store
             }
-        ]
+        }
     };
 
     private GpuTexture CreateTarget(uint samples = 1) => _device.CreateTexture(new GpuTextureDescriptor
@@ -578,7 +686,7 @@ public sealed class Checks : IAsyncDisposable
             : GpuTextureUsage.RenderAttachment | GpuTextureUsage.CopySrc | GpuTextureUsage.CopyDst
     });
 
-    private GpuRenderPipeline CreatePipeline(string code, IReadOnlyList<GpuBindGroupLayout> layouts)
+    private GpuRenderPipeline CreatePipeline(string code, GpuBindGroupLayout[] layouts)
     {
         var module = _device.CreateShaderModule(new GpuShaderModuleDescriptor { Code = code });
         return _device.CreateRenderPipeline(new GpuRenderPipelineDescriptor
@@ -588,7 +696,7 @@ public sealed class Checks : IAsyncDisposable
             Fragment = new GpuFragmentState
             {
                 Module = module, EntryPoint = "fragment",
-                Targets = [new GpuColorTargetState { Format = GpuTextureFormat.Rgba8Unorm }]
+                Targets = new[] { new GpuColorTargetState { Format = GpuTextureFormat.Rgba8Unorm } }
             }
         });
     }
@@ -641,7 +749,6 @@ public sealed class Checks : IAsyncDisposable
         var bytes = new byte[length];
         buffer.ReadMappedRange(bytes);
         buffer.Unmap();
-        buffer.Destroy();
         buffer.Dispose();
         return bytes;
     }

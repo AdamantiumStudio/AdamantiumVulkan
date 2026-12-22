@@ -28,7 +28,7 @@ public sealed class GpuTextureDescriptor : GpuObjectDescriptorBase
 
     public required GpuTextureUsage Usage { get; set; }
 
-    public IReadOnlyList<GpuTextureFormat> ViewFormats { get; set; } = [];
+    public ReadOnlyMemory<GpuTextureFormat> ViewFormats { get; set; }
 
     public GpuTextureViewDimension? TextureBindingViewDimension { get; set; }
 
@@ -41,12 +41,10 @@ public sealed class GpuTextureDescriptor : GpuObjectDescriptorBase
         commands.Write((int)Dimension);
         commands.Write((int)Format);
         commands.Write((uint)Usage);
-        if (commands.WriteCount(ViewFormats) > 0)
+        commands.Write(ViewFormats.Length);
+        foreach (ref readonly var item in ViewFormats.Span)
         {
-            foreach (var item in ViewFormats)
-            {
-                commands.Write((int)item);
-            }
+            commands.Write((int)item);
         }
         if (commands.WritePresence(TextureBindingViewDimension.HasValue))
         {
