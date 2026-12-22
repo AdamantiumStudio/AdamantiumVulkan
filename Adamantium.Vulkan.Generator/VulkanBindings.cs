@@ -517,6 +517,11 @@ public static partial class VulkanBindings
             .InterpretAsPointerType(new CustomType("spv_diagnostic"), 2)
             .SetParameterKind(ParameterKind.Out);
         
+        api.Function("spvc_compiler_compile")
+            .WithParameterName("source")
+            .InterpretAsPointerType(new BuiltinType(PrimitiveType.Sbyte), 2)
+            .SetParameterKind(ParameterKind.Out);
+
         api.Function("spvc_compiler_get_active_buffer_ranges")
             .WithParameterName("ranges")
             .InterpretAsPointerToArray(new CustomType("spvc_buffer_range"), pointerDepth: 2, arraySizeSource: "num_ranges")
