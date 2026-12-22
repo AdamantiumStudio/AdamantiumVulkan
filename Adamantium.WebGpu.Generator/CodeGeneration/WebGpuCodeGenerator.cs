@@ -7,8 +7,7 @@ using QuantumBinding.Generator.Types;
 
 namespace Adamantium.WebGpu.Generator.CodeGeneration;
 
-/// <summary>Generates the C# half of the binding: members that write their calls into the stream of commands, which the
-/// page's script reads.</summary>
+/// <summary>Generates the C# half of the binding: members that write their calls for the page's script.</summary>
 public sealed partial class WebGpuCodeGenerator : CSharpCodeGenerator
 {
     private const string Commands = "Commands";

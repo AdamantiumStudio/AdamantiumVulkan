@@ -11,5 +11,7 @@ public sealed class IdlDocument
 
     public Dictionary<string, IdlInterface> Interfaces { get; } = [];
 
+    public List<IdlInclude> Includes { get; } = [];
+
     public Dictionary<string, IdlType> Typedefs { get; } = [];
 }

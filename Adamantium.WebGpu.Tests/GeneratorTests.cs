@@ -1,8 +1,12 @@
 using Adamantium.WebGpu.Generator;
+using Adamantium.WebGpu.Generator.AST;
+using Adamantium.WebGpu.Generator.Extensions;
 using Adamantium.WebGpu.Generator.Parser;
 using Adamantium.WebGpu.Generator.Parser.Schema;
 using Adamantium.WebGpu.Generator.Processors;
 using NUnit.Framework;
+using QuantumBinding.Generator;
+using QuantumBinding.Generator.AST;
 
 namespace Adamantium.WebGpu.Tests;
 
@@ -70,6 +74,38 @@ public class GeneratorTests
         var error = Assert.Throws<FormatException>(() => WebIdlReader.Read(text, new IdlDocument()));
 
         Assert.That(error.Message, Does.StartWith("Line 3: 'b'"));
+    }
+
+    [Test]
+    public void ATypeThatIsNotDescribed_StopsTheParser()
+    {
+        var error = Assert.Throws<FormatException>(() => Parse("dictionary A { VideoColorPrimaries primaries; };"));
+
+        Assert.That(error.Message, Does.StartWith("VideoColorPrimaries is not described"));
+    }
+
+    [Test]
+    public void AMixin_IsIncludedBeforeItsInterfaceIsDefined()
+    {
+        var unit = Parse("""
+                         A includes M;
+                         interface mixin M { attribute DOMString label; };
+                         interface A { };
+                         """);
+
+        var declared = (WebClass)unit.Classes.Single(item => item.Name == "A");
+        Assert.That(declared.Mixins.Single().Properties.Single().Name, Is.EqualTo("label"));
+    }
+
+    private static TranslationUnit Parse(string text)
+    {
+        var context = TestContext.CurrentContext;
+        var file = Path.Combine(context.WorkDirectory, context.Test.Name + ".idl");
+        File.WriteAllText(file, text);
+        var settings = new WebIdlParserSettings { Specification = "" };
+        var unit = new TranslationUnit(file, new Module("test") { OutputNamespace = "Test" });
+        new WebIdlParser(settings).Parse(unit, file);
+        return unit;
     }
 
     private static Dictionary<string, string> ReadFiles(string folder) =>

@@ -22,6 +22,11 @@ public sealed partial class WebGpuCodeGenerator
             WriteLine($"{Print(property.Type)} {property.Name} {{ get; {(property.Setter == null ? "" : "set; ")}}}");
         }
 
+        foreach (var property in mixin.ObjectProperties)
+        {
+            WriteLine($"{Print(property.Type)} {property.Name} {{ get; }}");
+        }
+
         foreach (var method in mixin.Methods.Cast<WebMethod>()) WriteLine(SignatureOf(method) + ";");
         UnindentAndWriteCloseBrace();
     }
@@ -34,7 +39,8 @@ public sealed partial class WebGpuCodeGenerator
         WriteLine($"public {(derived.Count > 0 ? "" : "sealed ")}partial class {owner.Name} : " +
                   string.Join(", ", bases));
         WriteOpenBraceAndIndent();
-        GenerateObjectFields(owner);
+        var parts = mixins.Prepend(owner).ToList();
+        GenerateObjectFields(owner, parts);
         WriteLine($"internal {owner.Name}(GpuCommandStream commands) : base(commands)");
         WriteOpenBraceAndIndent();
         UnindentAndWriteCloseBrace();
@@ -48,26 +54,22 @@ public sealed partial class WebGpuCodeGenerator
             WriteLine("public IReadOnlySet<string> Names => _names ??= Commands.ReadNames(this);");
         }
 
-        foreach (var part in mixins.Prepend(owner)) GenerateMembers(part);
+        foreach (var part in parts) GenerateMembers(part);
         if (derived.Count > 0) GenerateFrom(owner, derived);
-        GenerateDisposal(owner);
+        GenerateDisposal(parts);
         UnindentAndWriteCloseBrace();
     }
 
     private List<Class> DerivedFrom(Declaration declaration) =>
         CurrentTranslationUnit.Classes.Where(item => item.ExtendedFrom == declaration).ToList();
 
-    private static IEnumerable<WebMethod> GettersOf(WebClass owner) =>
-        owner.Calls.Where(call => call.Kind == WebMethodKind.Get);
+    private static IEnumerable<Property> ListsOf(IEnumerable<WebClass> parts) =>
+        parts.SelectMany(part => part.PlainProperties).Where(item => item.Type.GetKind() == WebTypeKind.List);
 
-    private static IEnumerable<Property> ListsOf(WebClass owner) =>
-        owner.PlainProperties.Where(property => property.Type.GetKind() == WebTypeKind.List);
-
-    private void GenerateObjectFields(WebClass owner)
+    private void GenerateObjectFields(WebClass owner, IReadOnlyList<WebClass> parts)
     {
-        var fields = GettersOf(owner).Select(call => $"private {Print(call.ReturnType)} _{call.OriginalName};")
-            .ToList();
-        fields.AddRange(ListsOf(owner).Select(list => $"private {Print(list.Type)} _{list.OriginalName};"));
+        var fields = parts.SelectMany(part => part.ObjectProperties).Concat(ListsOf(parts))
+            .Select(property => $"private {Print(property.Type)} _{property.OriginalName};").ToList();
         if (owner.IsSetOfNames) fields.Add("private IReadOnlySet<string> _names;");
         foreach (var field in fields) WriteLine(field);
         if (fields.Count > 0) NewLine();
@@ -85,16 +87,17 @@ public sealed partial class WebGpuCodeGenerator
         WriteLine("};");
     }
 
-    private void GenerateDisposal(WebClass owner)
+    private void GenerateDisposal(IReadOnlyList<WebClass> parts)
     {
-        var objects = GettersOf(owner).Where(call => call.ReturnType.GetKind() == WebTypeKind.Object).ToList();
-        var lists = ListsOf(owner).ToList();
+        var objects = parts.SelectMany(part => part.ObjectProperties)
+            .Where(property => property.Type.GetKind() == WebTypeKind.Object).ToList();
+        var lists = ListsOf(parts).ToList();
         if (objects.Count + lists.Count == 0) return;
 
         NewLine();
         WriteLine("private protected override void DisposeProperties()");
         WriteOpenBraceAndIndent();
-        foreach (var call in objects) WriteLine($"_{call.OriginalName}?.Dispose();");
+        foreach (var property in objects) WriteLine($"_{property.OriginalName}?.Dispose();");
         foreach (var list in lists) WriteLine($"foreach (var item in _{list.OriginalName} ?? []) item.Dispose();");
         UnindentAndWriteCloseBrace();
     }
@@ -102,7 +105,7 @@ public sealed partial class WebGpuCodeGenerator
     private void GenerateMembers(WebClass part)
     {
         foreach (var property in part.PlainProperties) GeneratePlainProperty(property);
-        foreach (var property in part.Properties.Except(part.PlainProperties)) GenerateObjectProperty(property);
+        foreach (var property in part.ObjectProperties) GenerateObjectProperty(property);
         foreach (var method in part.Methods.Cast<WebMethod>()) GenerateCall(method);
     }
 

@@ -1,4 +1,5 @@
 using Adamantium.WebGpu.Generator.AST;
+using Adamantium.WebGpu.Generator.Extensions;
 using QuantumBinding.Generator;
 using QuantumBinding.Generator.AST;
 using QuantumBinding.Generator.Processors;
@@ -24,7 +25,7 @@ public sealed class NumberCommandsPass : PreGeneratorPass
             foreach (var call in @class.Calls)
             {
                 call.CommandName = NameOf(@class, call, overloads);
-                if (call.IsCommand) call.Number = Add(commands, call.CommandName);
+                if (call.IsCommand) Add(commands, call.CommandName);
             }
         }
 
@@ -32,19 +33,19 @@ public sealed class NumberCommandsPass : PreGeneratorPass
         return true;
     }
 
-    private static int Add(Enumeration commands, string name)
+    private static void Add(Enumeration commands, string name)
     {
         // The numbers begin with 1: 0 is no call.
-        var number = commands.Items.Count + 1;
-        commands.Items.Add(new EnumerationItem { Name = name, Value = number, Enumeration = commands });
-        return number;
+        commands.Items.Add(new EnumerationItem
+        {
+            Name = name, Value = commands.Items.Count + 1, Enumeration = commands
+        });
     }
 
     private static string NameOf(WebClass owner, WebMethod call, Dictionary<string, int> overloads)
     {
-        const string prefix = "GPU";
-        var ownerName = owner.OriginalName == prefix ? "Gpu" : owner.OriginalName.Replace(prefix, "");
-        var name = char.ToUpperInvariant(call.OriginalName[0]) + call.OriginalName[1..];
+        var ownerName = owner.OriginalName.WithoutPrefix();
+        var name = call.OriginalName.Capitalize();
         if (call.Kind == WebMethodKind.Set) return $"{ownerName}Set{name}";
         if (call.Kind == WebMethodKind.Get) return ownerName + name;
 

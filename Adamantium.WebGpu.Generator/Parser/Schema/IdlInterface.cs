@@ -14,6 +14,4 @@ public sealed class IdlInterface(string name, bool isMixin)
     public List<IdlAttribute> Attributes { get; } = [];
 
     public List<IdlMethod> Methods { get; } = [];
-
-    public List<string> Mixins { get; } = [];
 }

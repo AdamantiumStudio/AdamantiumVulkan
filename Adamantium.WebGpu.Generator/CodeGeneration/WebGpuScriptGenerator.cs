@@ -1,4 +1,5 @@
 using Adamantium.WebGpu.Generator.AST;
+using Adamantium.WebGpu.Generator.Extensions;
 using Adamantium.WebGpu.Generator.Types;
 using QuantumBinding.Generator;
 using QuantumBinding.Generator.AST;
@@ -7,8 +8,7 @@ using QuantumBinding.Generator.Types;
 
 namespace Adamantium.WebGpu.Generator.CodeGeneration;
 
-/// <summary>Generates the page's half of the binding: a reader for each type and a function for each call, after the
-/// part written by hand.</summary>
+/// <summary>Generates the page's half of the binding: a reader for each type, a function for each call.</summary>
 public sealed class WebGpuScriptGenerator(ProcessingContext context, IEnumerable<TranslationUnit> units,
     string handWritten) : CodeGenerator(context, units, GeneratorCategory.Undefined)
 {
@@ -85,11 +85,8 @@ public sealed class WebGpuScriptGenerator(ProcessingContext context, IEnumerable
         WriteLine("];");
     }
 
-    private static string ReaderOf(Declaration declaration)
-    {
-        var name = declaration.OriginalName.Replace("GPU", "");
-        return $"read{char.ToUpperInvariant(name[0])}{name[1..]}";
-    }
+    private static string ReaderOf(Declaration declaration) =>
+        "read" + declaration.OriginalName.WithoutPrefix().Capitalize();
 
     private static IEnumerable<WebField> FieldsOf(Class dictionary)
     {

@@ -110,8 +110,7 @@ public sealed class WebIdlReader
     private void ReadIncludes(string name)
     {
         Take("includes");
-        var mixin = TakeName();
-        if (_document.Interfaces.TryGetValue(name, out var target)) target.Mixins.Add(mixin);
+        _document.Includes.Add(new IdlInclude(name, TakeName()));
     }
 
     private void ReadInterface()

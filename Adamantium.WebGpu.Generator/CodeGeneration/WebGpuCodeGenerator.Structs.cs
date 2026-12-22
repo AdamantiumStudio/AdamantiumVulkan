@@ -11,12 +11,12 @@ public sealed partial class WebGpuCodeGenerator
     {
         var fields = @class.Fields.Cast<WebField>().ToList();
         var parameters = fields.Select(field =>
-            $"{Print(field.Type)} {field.Name}{(field.DefaultValue == null ? "" : $" = {field.DefaultValue}")}");
+            $"{TypeOf(field)} {field.Name}{(field.IsRequired ? "" : $" = {DefaultOf(field) ?? "null"}")}");
         WriteLine($"public readonly record struct {@class.Name}({string.Join(", ", parameters)})");
         WriteOpenBraceAndIndent();
         WriteLine("internal void Write(GpuCommandStream commands)");
         WriteOpenBraceAndIndent();
-        foreach (var field in fields) WriteLine($"commands.Write({field.Name});");
+        foreach (var field in fields) WriteMember("commands", field, false);
         UnindentAndWriteCloseBrace();
         UnindentAndWriteCloseBrace();
     }
@@ -67,23 +67,33 @@ public sealed partial class WebGpuCodeGenerator
 
     private string InitialValueOf(WebField field)
     {
-        if (field.DefaultValue == null) return "";
-
-        var value = field.Type.GetKind() switch
-        {
-            WebTypeKind.Enum => $"{Print(field.Type)}.{ItemOf(field)}",
-            WebTypeKind.Flags => $"({Print(field.Type)}){field.DefaultValue}",
-            WebTypeKind.Dictionary => "new()",
-            WebTypeKind.Value or WebTypeKind.Map => null,
-            _ => field.DefaultValue
-        };
+        var value = field.DefaultValue != null && field.Type.GetKind() == WebTypeKind.Dictionary
+            ? "new()"
+            : DefaultOf(field);
         return value == null ? "" : $" = {value};";
     }
 
-    private static string ItemOf(WebField field)
+    private string DefaultOf(IWebMember member)
     {
-        var text = field.DefaultValue.Trim('"');
-        return ((Enumeration)field.Type.Unwrap().Declaration).Items.First(item => item.OriginalName == text).Name;
+        if (member.DefaultValue == null) return null;
+
+        return member.Type.GetKind() switch
+        {
+            WebTypeKind.Enum => $"{Print(member.Type.Unwrap())}.{ItemOf(member)}",
+            WebTypeKind.Flags => $"({Print(member.Type)}){member.DefaultValue}",
+            WebTypeKind.Single when member.DefaultValue.Contains('.') => member.DefaultValue + "f",
+            WebTypeKind.Dictionary or WebTypeKind.Value or WebTypeKind.Map or WebTypeKind.Union => null,
+            _ => member.DefaultValue
+        };
+    }
+
+    private static string ItemOf(IWebMember member)
+    {
+        var text = member.DefaultValue.Trim('"');
+        var declared = (Enumeration)member.Type.Unwrap().Declaration;
+        return declared.Items.FirstOrDefault(item => item.OriginalName == text)?.Name ??
+               throw new FormatException($"{member.OriginalName} is \"{text}\" by default, which " +
+                                         $"{declared.OriginalName} has not.");
     }
 
     private void GenerateUnion(Class union)

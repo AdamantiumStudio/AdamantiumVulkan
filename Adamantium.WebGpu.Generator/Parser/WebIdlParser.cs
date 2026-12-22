@@ -10,8 +10,7 @@ using QuantumBinding.Generator.Types;
 
 namespace Adamantium.WebGpu.Generator.Parser;
 
-/// <summary>Gives QuantumBinding the declarations of a WebIDL description: an interface is a class, a dictionary a
-/// struct with a field for each member, a namespace of constants an enum of flags.</summary>
+/// <summary>Gives QuantumBinding the declarations of a WebIDL description.</summary>
 public sealed class WebIdlParser(WebIdlParserSettings settings) : IMetadataProvider
 {
     private const string Flags = "Flags";
@@ -25,7 +24,7 @@ public sealed class WebIdlParser(WebIdlParserSettings settings) : IMetadataProvi
     {
         _unit = unit;
         _document = new IdlDocument();
-        foreach (var source in settings.MoreFiles.Append(file)) WebIdlReader.Read(File.ReadAllText(source), _document);
+        foreach (var source in settings.MoreFiles.Append(file)) Read(source);
 
         DeclareEnums();
         DeclareFlags();
@@ -39,6 +38,18 @@ public sealed class WebIdlParser(WebIdlParserSettings settings) : IMetadataProvi
 
     public void Dispose()
     {
+    }
+
+    private void Read(string file)
+    {
+        try
+        {
+            WebIdlReader.Read(File.ReadAllText(file), _document);
+        }
+        catch (FormatException error)
+        {
+            throw new FormatException($"{Path.GetFileName(file)}: {error.Message}", error);
+        }
     }
 
     private void DeclareEnums()
@@ -76,7 +87,8 @@ public sealed class WebIdlParser(WebIdlParserSettings settings) : IMetadataProvi
         foreach (var (name, type) in _document.Typedefs)
         {
             // GPUColor is a list of numbers or a GPUColorDict; in C# it is the second, a value.
-            if (type.Name != IdlType.Union || type.Arguments is not [{ Name: "sequence" }, var dictionary]) continue;
+            if (type.Name != IdlType.Union || type.Arguments is not [{ Name: "sequence" }, var dictionary] ||
+                !_document.Dictionaries.ContainsKey(dictionary.Name)) continue;
 
             var declared = new Class { ClassType = ClassType.Struct, IsSimpleType = true };
             Declare(name, declared, "dictdef-", dictionary.Name);
@@ -119,18 +131,23 @@ public sealed class WebIdlParser(WebIdlParserSettings settings) : IMetadataProvi
         _unit.AddDeclaration(declaration);
     }
 
-    private Class FindBase(string name)
+    private Class FindClass(string name)
     {
-        // A base of the page's own, as EventTarget, is not described here and adds nothing.
-        return name != null && _declared.TryGetValue(name, out var declared) ? (Class)declared : null;
+        // One of the page's own, as EventTarget, has nothing for the binding.
+        if (name == null || settings.PageTypes.Contains(name)) return null;
+
+        return _declared.TryGetValue(name, out var declared) ? (Class)declared : throw Unknown(name);
     }
+
+    private static FormatException Unknown(string name) =>
+        new($"{name} is not described: add its description to page.idl, or its name to the types of the page.");
 
     private void MapMembers()
     {
         foreach (var declared in _unit.Structs)
         {
             var item = _document.Dictionaries[declared.OriginalName];
-            declared.ExtendedFrom = FindBase(item.Base);
+            declared.ExtendedFrom = FindClass(item.Base);
             foreach (var member in item.Members)
             {
                 declared.AddField(new WebField(member.Name)
@@ -147,17 +164,21 @@ public sealed class WebIdlParser(WebIdlParserSettings settings) : IMetadataProvi
         foreach (var item in _document.Interfaces.Values)
         {
             var declared = (WebClass)_declared[item.Name];
-            declared.ExtendedFrom = FindBase(item.Base);
-            declared.Mixins.AddRange(item.Mixins.Select(name => (WebClass)_declared[name]));
+            declared.ExtendedFrom = FindClass(item.Base);
             foreach (var attribute in item.Attributes) declared.AddProperty(PropertyOf(declared, attribute));
             foreach (var method in item.Methods) declared.AddMethod(MethodOf(declared, method));
+        }
+
+        foreach (var include in _document.Includes)
+        {
+            if (FindClass(include.Target) is WebClass target) target.Mixins.Add((WebClass)FindClass(include.Mixin));
         }
     }
 
     private Property PropertyOf(WebClass owner, IdlAttribute attribute)
     {
         // The usage of a buffer or a texture is described as a plain number.
-        var type = attribute.Type.Name == "GPUFlagsConstant" &&
+        var type = attribute.Name == "usage" && attribute.Type.Name == "GPUFlagsConstant" &&
                    _declared.TryGetValue(owner.OriginalName + "Usage", out var flags)
             ? TypeOf(flags)
             : Resolve(attribute.Type);
@@ -234,10 +255,15 @@ public sealed class WebIdlParser(WebIdlParserSettings settings) : IMetadataProvi
         }
 
         if (_declared.TryGetValue(type.Name, out var declared)) return TypeOf(declared);
-        if (_document.Typedefs.TryGetValue(type.Name, out var typedef)) return Resolve(typedef, type.Name);
+        if (_document.Typedefs.TryGetValue(type.Name, out var typedef))
+        {
+            // Flags may be told by a name over GPUFlagsConstant, which is a plain number itself.
+            var isOfFlags = typedefName?.EndsWith(Flags) == true;
+            var resolved = Resolve(typedef, isOfFlags ? typedefName : type.Name);
+            return typedef.IsNullable ? MakeNullable(resolved) : resolved;
+        }
 
-        // A type of the page: a canvas, a picture, a video.
-        return new CustomType(type.Name);
+        return settings.PageTypes.Contains(type.Name) ? new CustomType(type.Name) : throw Unknown(type.Name);
     }
 
     private BindingType ResolveNumber(string typedefName) =>
@@ -254,9 +280,8 @@ public sealed class WebIdlParser(WebIdlParserSettings settings) : IMetadataProvi
         var alternatives = parts.Select(Resolve).ToList();
         if (alternatives.All(part => part is CustomType { Declaration: null })) return alternatives[0];
 
-        const string prefix = "GPU";
         var name = typedefName ??
-                   prefix + string.Join("Or", parts.Select(part => part.Name.Replace(prefix, "")));
+                   WebNames.Prefix + string.Join("Or", parts.Select(part => part.Name.WithoutPrefix()));
         if (_unions.TryGetValue(name, out var union)) return TypeOf(union);
 
         union = new Class { ClassType = ClassType.Union, Name = name, OriginalName = name };

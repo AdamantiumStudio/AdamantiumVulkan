@@ -7,9 +7,7 @@ using QuantumBinding.Generator.Processors;
 
 namespace Adamantium.WebGpu.Generator;
 
-/// <summary>Sets QuantumBinding up to make Adamantium.WebGpu from the WebIDL of the WebGPU specification: its C# half
-/// and the page's script.</summary>
-/// <param name="outputPath">The folder of the generated files.</param>
+/// <summary>Sets QuantumBinding up to make Adamantium.WebGpu from the WebIDL of the specification.</summary>
 public sealed class WebGpuBindingGenerator(string outputPath) : QuantumBindingGenerator
 {
     private static readonly string[] Excluded =
@@ -17,6 +15,13 @@ public sealed class WebGpuBindingGenerator(string outputPath) : QuantumBindingGe
         "NavigatorGPU", "GPUPipelineError", "GPUPipelineErrorInit", "GPUPipelineErrorReason", "GPUUncapturedErrorEvent",
         "GPUUncapturedErrorEventInit", "GPUBuffer.getMappedRange", "GPUDevice.onuncapturederror",
         "GPUCanvasContext.getConfiguration"
+    ];
+
+    private static readonly string[] PageTypes =
+    [
+        "HTMLCanvasElement", "OffscreenCanvas", "HTMLImageElement", "HTMLVideoElement", "ImageBitmap", "ImageData",
+        "VideoFrame", "ArrayBuffer", "Navigator", "WorkerNavigator", "EventTarget", "Event", "EventInit",
+        "EventHandler", "DOMException"
     ];
 
     public override void OnSetup(BindingOptions options)
@@ -31,6 +36,7 @@ public sealed class WebGpuBindingGenerator(string outputPath) : QuantumBindingGe
 
         var settings = new WebIdlParserSettings { Specification = "https://www.w3.org/TR/webgpu/#" };
         settings.MoreFiles.Add(PathOf("page.idl"));
+        settings.PageTypes.UnionWith(PageTypes);
         var module = Module.Create("webgpu.js", false).WithWebIdlParser(settings);
         module.Name = "WebGpu";
         module.FileHeader = header;
@@ -55,18 +61,16 @@ public sealed class WebGpuBindingGenerator(string outputPath) : QuantumBindingGe
         // Events and exceptions, which a program does not make, and the members written by hand.
         context.AddPreGeneratorPass(new ExcludePass(Excluded),ExecutionPassKind.PerTranslationUnit);
         context.AddPreGeneratorPass(new SpanParametersPass(), ExecutionPassKind.PerTranslationUnit);
+        context.AddPreGeneratorPass(new CheckMembersPass(), ExecutionPassKind.PerTranslationUnit);
 
         const RenameTargets types =
             RenameTargets.Class | RenameTargets.Struct | RenameTargets.Union | RenameTargets.Enum;
         context.AddPreGeneratorPass(
             new SequentialRegexRenamePass(
-                // A mixin is an interface of C#.
-                new RegexRenameRunItem("^GPU(.+Base|.+(?=Mixin$))(Mixin)?$", "IGpu$1", RenameTargets.Class, false),
                 new RegexRenameRunItem("^GPU", "Gpu", types, false),
                 new RegexRenameRunItem("^WGSL", "Wgsl", types, false)),
             ExecutionPassKind.PerTranslationUnit);
-        context.AddPreGeneratorPass(new CapitalizePass(RenameTargets.Field | RenameTargets.Method),
-            ExecutionPassKind.PerTranslationUnit);
+        context.AddPreGeneratorPass(new CapitalizePass(RenameTargets.Method), ExecutionPassKind.PerTranslationUnit);
         context.AddPreGeneratorPass(new MemberNamesPass(), ExecutionPassKind.PerTranslationUnit);
         context.AddPreGeneratorPass(new EnumItemNamesPass(), ExecutionPassKind.PerTranslationUnit);
         context.AddPreGeneratorPass(new NumberCommandsPass(), ExecutionPassKind.PerTranslationUnit);

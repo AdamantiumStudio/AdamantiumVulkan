@@ -31,9 +31,7 @@ public sealed partial class WebGpuCodeGenerator
         if (kind == WebTypeKind.List) return $"params ReadOnlySpan<{Print(type.GetElement())}> {name}";
         if (kind == WebTypeKind.Words) return $"{Print(type)} {name} = default";
         if (((IWebMember)parameter).MayBeAbsent && type.IsValue()) return $"{TypeOf(parameter)} {name} = null";
-        if (parameter.IsRequired) return $"{Print(type)} {name}";
-
-        return $"{Print(type)} {name} = {(kind == WebTypeKind.Dictionary ? "null" : parameter.DefaultValue)}";
+        return $"{Print(type)} {name}{(parameter.IsRequired ? "" : $" = {DefaultOf(parameter) ?? "null"}")}";
     }
 
     private void GenerateCall(WebMethod call)
