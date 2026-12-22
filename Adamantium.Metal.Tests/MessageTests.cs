@@ -14,7 +14,7 @@ using Type = System.Type;
 
 /// <summary>All the bindings against the objects of this system: the classes are there, the objects take the messages that
 /// are sent to them, and a property gives back what it was set to.</summary>
-[TestFixture]
+[TestFixture, Platform("MacOsX")]
 public class MessageTests
 {
     private const string RuntimePath = "/usr/lib/libobjc.A.dylib";
