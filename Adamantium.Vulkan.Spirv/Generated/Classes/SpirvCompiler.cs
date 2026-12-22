@@ -102,32 +102,12 @@ public unsafe partial class SpirvCompiler : IUnmanagedWrapper<Adamantium.Vulkan.
     ///<summary>
     /// Compile IR into a string. *source is owned by the context, and caller must not free it themselves.
     ///</summary>
-    public Result Compile(string[] source)
+    public Result Compile(out nuint source)
     {
-        int CalculateSize(string[] source)
-        {
-            int totalSize = 0;
-            totalSize += QuantumBinding.Utils.MarshalContextUtils.CalculateRequiredSizeForStringArray(source);
-            return totalSize;
-        }
-
-        var totalSize = CalculateSize(source);
-        byte[] rentedArray = null;
-        var mainBuffer = totalSize <= QuantumBinding.Utils.MarshalingUtils.StackAllocThreshold ? stackalloc byte[totalSize] : (rentedArray = System.Buffers.ArrayPool<byte>.Shared.Rent(totalSize)).AsSpan(0, totalSize);
-        fixed (byte* bufferPtr = mainBuffer)
-        {
-            try
-            {
-                ref System.Span<byte> currentCursor = ref mainBuffer;
-                var arg1 = QuantumBinding.Utils.MarshalContextUtils.MarshalStringArray(source, ref currentCursor);
-                return Adamantium.Vulkan.Spirv.Cross.Interop.SpirvCrossInterop.spvc_compiler_compile(this, arg1);
-            }
-            finally
-            {
-                if (rentedArray != null)
-                    System.Buffers.ArrayPool<byte>.Shared.Return(rentedArray);
-            }
-        }
+        sbyte* arg1 = null;
+        var result = Adamantium.Vulkan.Spirv.Cross.Interop.SpirvCrossInterop.spvc_compiler_compile(this, out arg1);
+        source = (nuint)arg1;
+        return result;
     }
 
     ///<summary>

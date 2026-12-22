@@ -45,7 +45,7 @@ public static unsafe partial class SpirvCrossInterop
     /// Compile IR into a string. *source is owned by the context, and caller must not free it themselves.
     ///</summary>
     [DllImport(LibraryPath, EntryPoint = "spvc_compiler_compile", ExactSpelling = true, CallingConvention = CallingConvention.Winapi)]
-    internal static extern Result spvc_compiler_compile(Adamantium.Vulkan.Spirv.Cross.Interop.SpvcCompilerS compiler, sbyte** source);
+    internal static extern Result spvc_compiler_compile(Adamantium.Vulkan.Spirv.Cross.Interop.SpvcCompilerS compiler, out sbyte* source);
 
     ///<summary>
     /// Create compiler options, which will initialize defaults.
