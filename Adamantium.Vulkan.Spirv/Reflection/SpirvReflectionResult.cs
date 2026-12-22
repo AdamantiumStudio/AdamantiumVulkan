@@ -28,6 +28,8 @@ namespace Adamantium.Vulkan.Spirv.Reflection
         /// </summary>
         public uint InputPatchSize { get; internal set; }
 
+        public uint OutputCount { get; internal set; }
+
         internal void AddShaderResource(ShaderReflectionResource resource)
         {
             if (!resources.Contains(resource))

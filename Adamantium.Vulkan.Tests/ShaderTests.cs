@@ -1,6 +1,7 @@
 using System.Linq;
 using Adamantium.Vulkan.Core;
 using Adamantium.Vulkan.Slang;
+using Adamantium.Vulkan.Spirv.Cross;
 using Adamantium.Vulkan.Spirv.Reflection;
 using NUnit.Framework;
 
@@ -66,6 +67,43 @@ public class ShaderTests
             Assert.That(members.Select(member => member.Offset), Is.EqualTo(new uint[] { 0, 16, 28 }));
             Assert.That(albedo.SlotIndex, Is.EqualTo(1u));
             Assert.That(sampler.SlotIndex, Is.EqualTo(2u));
+        });
+    }
+
+    [Test]
+    public void SpirvCross_ReadsWhatAnImageIs_AndHowManyColorsAreWritten()
+    {
+        const string source = """
+            struct Colors { float4 first : SV_Target0; float4 second : SV_Target1; float depth : SV_Depth; };
+
+            [[vk::binding(0, 0)]] Texture2D plain;
+            [[vk::binding(1, 0)]] Texture2DArray<uint> layers;
+            [[vk::binding(2, 0)]] Texture2DMS<float4> samples;
+
+            [shader("fragment")]
+            Colors FragmentMain(float4 at : SV_Position)
+            {
+                int2 texel = int2(at.xy);
+                Colors colors;
+                colors.first = plain.Load(int3(texel, 0));
+                colors.second = samples.Load(texel, 0) * layers.Load(int4(texel, 1, 0));
+                colors.depth = 0.5;
+                return colors;
+            }
+            """;
+        using var reflection = new SpirvReflection(Shaders.Compile(source, "FragmentMain", SlangcStage.Fragment));
+
+        var result = reflection.Disassemble();
+        var images = result.Images.Select(image => image.Description).OrderBy(image => image.SlotIndex).ToArray();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(images.Select(image => image.IsArrayedImage), Is.EqualTo(new[] { false, true, false }));
+            Assert.That(images.Select(image => image.IsMultisampledImage), Is.EqualTo(new[] { false, false, true }));
+            Assert.That(images.Select(image => image.SampledType),
+                Is.EqualTo(new[] { Basetype.Fp32, Basetype.Uint32, Basetype.Fp32 }));
+            Assert.That(images.Select(image => image.IsDepthImage), Is.All.False);
+            Assert.That(result.OutputCount, Is.EqualTo(2u), "the depth is no color");
         });
     }
 }
