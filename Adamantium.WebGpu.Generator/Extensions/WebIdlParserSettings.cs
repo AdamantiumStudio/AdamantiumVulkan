@@ -7,5 +7,7 @@ public sealed class WebIdlParserSettings
 
     public HashSet<string> PageTypes { get; } = [];
 
+    public HashSet<string> ValueTypes { get; } = [];
+
     public required string Specification { get; init; }
 }

@@ -16,7 +16,7 @@ namespace Adamantium.WebGpu;
 ///</summary>
 public sealed class GpuDeviceDescriptor : GpuObjectDescriptorBase
 {
-    public IReadOnlyList<GpuFeatureName> RequiredFeatures { get; set; } = [];
+    public ReadOnlyMemory<GpuFeatureName> RequiredFeatures { get; set; }
 
     public IReadOnlyDictionary<string, ulong> RequiredLimits { get; set; }
 
@@ -25,12 +25,10 @@ public sealed class GpuDeviceDescriptor : GpuObjectDescriptorBase
     internal override void Write(GpuCommandStream commands)
     {
         base.Write(commands);
-        if (commands.WriteCount(RequiredFeatures) > 0)
+        commands.Write(RequiredFeatures.Length);
+        foreach (ref readonly var item in RequiredFeatures.Span)
         {
-            foreach (var item in RequiredFeatures)
-            {
-                commands.Write((int)item);
-            }
+            commands.Write((int)item);
         }
         if (commands.WriteCount(RequiredLimits) > 0)
         {

@@ -31,6 +31,7 @@ public class InTheBrowserTests
         "ACallThatFailsWhileWritten_LeavesNothingBehind",
         "ADisposedObject_IsRefused_AndItsNumberServesAnother",
         "MemoryOnTheGpu_IsFreedByDisposing",
+        "CallsAndTheirLists_LeaveNoGarbage",
         "ACanvas_IsDrawnInto",
         "ADestroyedDevice_SaysItIsLost"
     ];

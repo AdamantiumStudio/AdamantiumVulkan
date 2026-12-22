@@ -16,19 +16,17 @@ namespace Adamantium.WebGpu;
 ///</summary>
 public sealed class GpuVertexState : GpuProgrammableStage
 {
-    public IReadOnlyList<GpuVertexBufferLayout> Buffers { get; set; } = [];
+    public ReadOnlyMemory<GpuVertexBufferLayout> Buffers { get; set; }
 
     internal override void Write(GpuCommandStream commands)
     {
         base.Write(commands);
-        if (commands.WriteCount(Buffers) > 0)
+        commands.Write(Buffers.Length);
+        foreach (ref readonly var item in Buffers.Span)
         {
-            foreach (var item in Buffers)
+            if (commands.WritePresence(item != null))
             {
-                if (commands.WritePresence(item != null))
-                {
-                    item.Write(commands);
-                }
+                item.Write(commands);
             }
         }
     }

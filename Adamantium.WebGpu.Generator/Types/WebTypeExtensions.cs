@@ -1,3 +1,4 @@
+using Adamantium.WebGpu.Generator.AST;
 using QuantumBinding.Generator;
 using QuantumBinding.Generator.AST;
 using QuantumBinding.Generator.Types;
@@ -38,7 +39,8 @@ public static class WebTypeExtensions
     /// <summary>Whether the type is one of C#'s value types.</summary>
     public static bool IsValue(this BindingType type) => type.GetKind() is WebTypeKind.Boolean or WebTypeKind.Int32
         or WebTypeKind.UInt32 or WebTypeKind.UInt64 or WebTypeKind.Single or WebTypeKind.Double or WebTypeKind.Enum
-        or WebTypeKind.Flags or WebTypeKind.Value or WebTypeKind.Union;
+        or WebTypeKind.Flags or WebTypeKind.Value or WebTypeKind.Union ||
+        type.Unwrap() is CustomType { Declaration: WebStruct { IsValueType: true } };
 
     private static WebTypeKind KindOf(PrimitiveType type) => type switch
     {

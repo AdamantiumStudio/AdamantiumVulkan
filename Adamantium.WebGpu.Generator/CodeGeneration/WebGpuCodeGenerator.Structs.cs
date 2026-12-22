@@ -1,4 +1,5 @@
 using Adamantium.WebGpu.Generator.AST;
+using Adamantium.WebGpu.Generator.Extensions;
 using Adamantium.WebGpu.Generator.Types;
 using QuantumBinding.Generator.AST;
 using QuantumBinding.Generator.Types;
@@ -26,17 +27,23 @@ public sealed partial class WebGpuCodeGenerator
         var hasDerived = CurrentTranslationUnit.Structs.Any(item => item.ExtendedFrom == @class);
         var hasBase = @class.ExtendedFrom != null;
         var bases = hasBase ? " : " + @class.ExtendedFrom.Name : "";
-        WriteLine($"public {(hasDerived ? "" : "sealed ")}class {@class.Name}{bases}");
+        var isValueType = @class is WebStruct { IsValueType: true };
+        if (isValueType && (hasBase || hasDerived))
+        {
+            throw new NotSupportedException($"{@class.OriginalName} cannot be a structure: it derives or is derived from.");
+        }
+
+        WriteLine($"public {(isValueType ? "struct" : hasDerived ? "class" : "sealed class")} {@class.Name}{bases}");
         WriteOpenBraceAndIndent();
         var fields = @class.Fields.Cast<WebField>().ToList();
         foreach (var field in fields)
         {
             WriteLine($"public {(field.IsRequired ? "required " : "")}{TypeOf(field)} {field.Name} {{ get; set; }}" +
-                      InitialValueOf(field));
+                      (isValueType ? CheckZero(field) : InitialValueOf(field)));
             NewLine();
         }
 
-        var modifier = hasBase ? "override " : hasDerived ? "virtual " : "";
+        var modifier = isValueType ? "readonly " : hasBase ? "override " : hasDerived ? "virtual " : "";
         WriteLine($"internal {modifier}void Write(GpuCommandStream commands)");
         WriteOpenBraceAndIndent();
         if (hasBase) WriteLine("base.Write(commands);");
@@ -65,8 +72,15 @@ public sealed partial class WebGpuCodeGenerator
         return member.MayBeAbsent && member.Type.IsValue() && member.Type is not NullableType ? type + "?" : type;
     }
 
+    private static string CheckZero(WebField field) => field.DefaultValue is null or "0"
+        ? ""
+        : throw new NotSupportedException($"{field.OriginalName} of a structure is {field.DefaultValue} by default, not 0.");
+
     private string InitialValueOf(WebField field)
     {
+        // Memory of nothing is what a list is by default already.
+        if (field.Type.GetKind() == WebTypeKind.List) return "";
+
         var value = field.DefaultValue != null && field.Type.GetKind() == WebTypeKind.Dictionary
             ? "new()"
             : DefaultOf(field);
@@ -100,49 +114,59 @@ public sealed partial class WebGpuCodeGenerator
     {
         WriteLine($"public readonly struct {union.Name}");
         WriteOpenBraceAndIndent();
+        var parts = union.Fields.Select((field, i) => (Kind: i + 1, field.Type, Field: FieldOf(field.Type))).ToList();
+        var values = parts.Where(part => part.Type.GetKind() != WebTypeKind.Object).ToList();
         WriteLine("private readonly int _kind;");
-        WriteLine("private readonly object _value;");
+        WriteLine("private readonly GpuObject _object;");
+        foreach (var part in values) WriteLine($"private readonly {Print(part.Type)} {part.Field};");
         NewLine();
-        WriteLine($"private {union.Name}(int kind, object value)");
+        WriteLine($"private {union.Name}(int kind, GpuObject value)");
         WriteOpenBraceAndIndent();
         WriteLine("_kind = kind;");
-        WriteLine("_value = value;");
+        WriteLine("_object = value;");
         UnindentAndWriteCloseBrace();
-        for (var i = 0; i < union.Fields.Count; i++)
+        foreach (var part in values)
         {
             NewLine();
-            WriteLine($"public static implicit operator {union.Name}({Print(union.Fields[i].Type)} value) => " +
-                      $"new({i + 1}, value);");
+            WriteLine($"private {union.Name}({Print(part.Type)} value)");
+            WriteOpenBraceAndIndent();
+            WriteLine($"_kind = {part.Kind};");
+            WriteLine($"{part.Field} = value;");
+            UnindentAndWriteCloseBrace();
+        }
+
+        foreach (var part in parts)
+        {
+            NewLine();
+            WriteLine($"public static implicit operator {union.Name}({Print(part.Type)} value) => " +
+                      $"new({(values.Contains(part) ? "" : $"{part.Kind}, ")}value);");
         }
 
         NewLine();
-        WriteLine("internal bool IsNull => _value == null;");
+        WriteLine("internal bool IsNull => _object == null" +
+                  $"{string.Concat(values.Select(part => $" && _kind != {part.Kind}"))};");
         NewLine();
         WriteLine("internal void Write(GpuCommandStream commands)");
         WriteOpenBraceAndIndent();
         WriteLine("commands.Write(_kind);");
-        WriteLine("switch (_value)");
-        WriteOpenBraceAndIndent();
-        GenerateCase("GpuObject value", "commands.Write(value);");
-        foreach (var part in union.Fields.Select(field => field.Type))
+        foreach (var part in values)
         {
-            if (part.GetKind() == WebTypeKind.Object) continue;
-
-            GenerateCase($"{Print(part)} value",
-                part.GetKind() == WebTypeKind.Enum ? "commands.Write((int)value);" : "value.Write(commands);");
+            WriteLine($"if (_kind == {part.Kind})");
+            WriteOpenBraceAndIndent();
+            WriteValue("commands", part.Field, part.Type, false);
+            WriteLine("return;");
+            UnindentAndWriteCloseBrace();
+            NewLine();
         }
 
-        WriteLine("default:");
-        WriteLine($"    throw new ArgumentNullException(nameof({union.Name}));");
-        UnindentAndWriteCloseBrace();
+        WriteLine($"commands.WriteNeeded(_object, nameof({union.Name}));");
         UnindentAndWriteCloseBrace();
         UnindentAndWriteCloseBrace();
     }
 
-    private void GenerateCase(string pattern, string statement)
+    private static string FieldOf(BindingType part)
     {
-        WriteLine($"case {pattern}:");
-        WriteLine("    " + statement);
-        WriteLine("    break;");
+        var name = part.Unwrap().Declaration.OriginalName.WithoutPrefix();
+        return "_" + char.ToLowerInvariant(name[0]) + name[1..];
     }
 }

@@ -18,18 +18,16 @@ public sealed class GpuShaderModuleDescriptor : GpuObjectDescriptorBase
 {
     public required string Code { get; set; }
 
-    public IReadOnlyList<GpuShaderModuleCompilationHint> CompilationHints { get; set; } = [];
+    public ReadOnlyMemory<GpuShaderModuleCompilationHint> CompilationHints { get; set; }
 
     internal override void Write(GpuCommandStream commands)
     {
         base.Write(commands);
         commands.Write(Code);
-        if (commands.WriteCount(CompilationHints) > 0)
+        commands.Write(CompilationHints.Length);
+        foreach (ref readonly var item in CompilationHints.Span)
         {
-            foreach (var item in CompilationHints)
-            {
-                item.Write(commands);
-            }
+            item.Write(commands);
         }
     }
 }

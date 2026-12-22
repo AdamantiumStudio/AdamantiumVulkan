@@ -24,6 +24,9 @@ public sealed class WebGpuBindingGenerator(string outputPath) : QuantumBindingGe
         "EventHandler", "DOMException"
     ];
 
+    private static readonly string[] MadeEachFrame =
+        ["GPUBindGroupEntry", "GPUBufferBinding", "GPURenderPassColorAttachment"];
+
     public override void OnSetup(BindingOptions options)
     {
         string header = @$"
@@ -37,6 +40,7 @@ public sealed class WebGpuBindingGenerator(string outputPath) : QuantumBindingGe
         var settings = new WebIdlParserSettings { Specification = "https://www.w3.org/TR/webgpu/#" };
         settings.MoreFiles.Add(PathOf("page.idl"));
         settings.PageTypes.UnionWith(PageTypes);
+        settings.ValueTypes.UnionWith(MadeEachFrame);
         var module = Module.Create("webgpu.js", false).WithWebIdlParser(settings);
         module.Name = "WebGpu";
         module.FileHeader = header;

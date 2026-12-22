@@ -17,12 +17,19 @@ namespace Adamantium.WebGpu;
 public readonly struct GpuBindingResource
 {
     private readonly int _kind;
-    private readonly object _value;
+    private readonly GpuObject _object;
+    private readonly GpuBufferBinding _bufferBinding;
 
-    private GpuBindingResource(int kind, object value)
+    private GpuBindingResource(int kind, GpuObject value)
     {
         _kind = kind;
-        _value = value;
+        _object = value;
+    }
+
+    private GpuBindingResource(GpuBufferBinding value)
+    {
+        _kind = 5;
+        _bufferBinding = value;
     }
 
     public static implicit operator GpuBindingResource(GpuSampler value) => new(1, value);
@@ -33,26 +40,22 @@ public readonly struct GpuBindingResource
 
     public static implicit operator GpuBindingResource(GpuBuffer value) => new(4, value);
 
-    public static implicit operator GpuBindingResource(GpuBufferBinding value) => new(5, value);
+    public static implicit operator GpuBindingResource(GpuBufferBinding value) => new(value);
 
     public static implicit operator GpuBindingResource(GpuExternalTexture value) => new(6, value);
 
-    internal bool IsNull => _value == null;
+    internal bool IsNull => _object == null && _kind != 5;
 
     internal void Write(GpuCommandStream commands)
     {
         commands.Write(_kind);
-        switch (_value)
+        if (_kind == 5)
         {
-            case GpuObject value:
-                commands.Write(value);
-                break;
-            case GpuBufferBinding value:
-                value.Write(commands);
-                break;
-            default:
-                throw new ArgumentNullException(nameof(GpuBindingResource));
+            _bufferBinding.Write(commands);
+            return;
         }
+
+        commands.WriteNeeded(_object, nameof(GpuBindingResource));
     }
 }
 

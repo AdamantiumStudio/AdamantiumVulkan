@@ -20,18 +20,16 @@ public sealed class GpuVertexBufferLayout
 
     public GpuVertexStepMode StepMode { get; set; } = GpuVertexStepMode.Vertex;
 
-    public required IReadOnlyList<GpuVertexAttribute> Attributes { get; set; }
+    public required ReadOnlyMemory<GpuVertexAttribute> Attributes { get; set; }
 
     internal void Write(GpuCommandStream commands)
     {
         commands.Write(ArrayStride);
         commands.Write((int)StepMode);
-        if (commands.WriteCount(Attributes) > 0)
+        commands.Write(Attributes.Length);
+        foreach (ref readonly var item in Attributes.Span)
         {
-            foreach (var item in Attributes)
-            {
-                item.Write(commands);
-            }
+            item.Write(commands);
         }
     }
 }

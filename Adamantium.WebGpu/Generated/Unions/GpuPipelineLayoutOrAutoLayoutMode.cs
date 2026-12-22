@@ -17,34 +17,37 @@ namespace Adamantium.WebGpu;
 public readonly struct GpuPipelineLayoutOrAutoLayoutMode
 {
     private readonly int _kind;
-    private readonly object _value;
+    private readonly GpuObject _object;
+    private readonly GpuAutoLayoutMode _autoLayoutMode;
 
-    private GpuPipelineLayoutOrAutoLayoutMode(int kind, object value)
+    private GpuPipelineLayoutOrAutoLayoutMode(int kind, GpuObject value)
     {
         _kind = kind;
-        _value = value;
+        _object = value;
+    }
+
+    private GpuPipelineLayoutOrAutoLayoutMode(GpuAutoLayoutMode value)
+    {
+        _kind = 2;
+        _autoLayoutMode = value;
     }
 
     public static implicit operator GpuPipelineLayoutOrAutoLayoutMode(GpuPipelineLayout value) => new(1, value);
 
-    public static implicit operator GpuPipelineLayoutOrAutoLayoutMode(GpuAutoLayoutMode value) => new(2, value);
+    public static implicit operator GpuPipelineLayoutOrAutoLayoutMode(GpuAutoLayoutMode value) => new(value);
 
-    internal bool IsNull => _value == null;
+    internal bool IsNull => _object == null && _kind != 2;
 
     internal void Write(GpuCommandStream commands)
     {
         commands.Write(_kind);
-        switch (_value)
+        if (_kind == 2)
         {
-            case GpuObject value:
-                commands.Write(value);
-                break;
-            case GpuAutoLayoutMode value:
-                commands.Write((int)value);
-                break;
-            default:
-                throw new ArgumentNullException(nameof(GpuPipelineLayoutOrAutoLayoutMode));
+            commands.Write((int)_autoLayoutMode);
+            return;
         }
+
+        commands.WriteNeeded(_object, nameof(GpuPipelineLayoutOrAutoLayoutMode));
     }
 }
 

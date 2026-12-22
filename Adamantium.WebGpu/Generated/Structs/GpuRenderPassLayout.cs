@@ -16,7 +16,7 @@ namespace Adamantium.WebGpu;
 ///</summary>
 public class GpuRenderPassLayout : GpuObjectDescriptorBase
 {
-    public required IReadOnlyList<GpuTextureFormat?> ColorFormats { get; set; }
+    public required ReadOnlyMemory<GpuTextureFormat?> ColorFormats { get; set; }
 
     public GpuTextureFormat? DepthStencilFormat { get; set; }
 
@@ -25,14 +25,12 @@ public class GpuRenderPassLayout : GpuObjectDescriptorBase
     internal override void Write(GpuCommandStream commands)
     {
         base.Write(commands);
-        if (commands.WriteCount(ColorFormats) > 0)
+        commands.Write(ColorFormats.Length);
+        foreach (ref readonly var item in ColorFormats.Span)
         {
-            foreach (var item in ColorFormats)
+            if (commands.WritePresence(item.HasValue))
             {
-                if (commands.WritePresence(item.HasValue))
-                {
-                    commands.Write((int)item.Value);
-                }
+                commands.Write((int)item.Value);
             }
         }
         if (commands.WritePresence(DepthStencilFormat.HasValue))

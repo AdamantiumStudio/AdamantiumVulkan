@@ -100,7 +100,7 @@ public sealed class WebIdlParser(WebIdlParserSettings settings) : IMetadataProvi
     {
         foreach (var item in _document.Dictionaries.Values.Where(item => !_declared.ContainsKey(item.Name)))
         {
-            Declare(item.Name, new Class { ClassType = ClassType.Struct }, "dictdef-");
+            Declare(item.Name, new WebStruct { IsValueType = settings.ValueTypes.Contains(item.Name) }, "dictdef-");
         }
     }
 
