@@ -16,10 +16,10 @@ whatever build is committed. This is worth fixing — see the note at the end.
 ## Slang — shader compiler
 
 **Where:** `Adamantium.Vulkan.Slang/runtimes/` — `win-x64/native/`: `slang.dll`, `slang-compiler.dll`,
-`slang-glslang.dll`, `slangd.exe`; `linux-x64/native/`: `libslang-compiler.so.0.2026.17`, `libslang-glslang-2026.17.so`,
-`slangd`; `osx-arm64/native/`: `libslang-compiler.0.2026.17.dylib`, `libslang-glslang-2026.17.dylib`, `slangd`.
-Slang 2026.17, build `2026.17-25-gc7954ebd1`, from Vulkan SDK 1.4.363.0 (Windows, Linux) and 1.4.363.1 (macOS, the
-arm64 slice of its universal binaries). `slang-c-shared.dll`, `libslang-c-shared.so` and `libslang-c-shared.dylib`
+`slang-glslang.dll`, `slangd.exe`; `linux-x64/native/`: `libslang-compiler.so.0.2026.24.2`, `libslang-glslang-2026.24.2.so`,
+`slangd`; `osx-arm64/native/`: `libslang-compiler.0.2026.24.2.dylib`, `libslang-glslang-2026.24.2.dylib`, `slangd`.
+Slang 2026.24.2, from the archives of its GitHub release `v2026.24.2`: `windows-x86_64`, `linux-x86_64` and
+`macos-aarch64`, the last built for macOS 26. `slang-c-shared.dll`, `libslang-c-shared.so` and `libslang-c-shared.dylib`
 beside them are this repository's own shim (`native/`), not Slang's.
 
 The compiler that turns this engine's shaders into SPIR-V. Shipped so that building shaders needs no Vulkan SDK

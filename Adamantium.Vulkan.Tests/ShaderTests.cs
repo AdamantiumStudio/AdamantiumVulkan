@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Runtime.InteropServices;
 using Adamantium.Vulkan.Core;
 using Adamantium.Vulkan.Slang;
 using Adamantium.Vulkan.Spirv.Cross;
@@ -41,6 +42,32 @@ public class ShaderTests
         }
 
         Assert.That(errors, Is.Empty, "the validation layer's errors");
+    }
+
+    // Slang takes [vk::invariant] since 2026.24.2: a platform's binaries left at an earlier one fail here.
+    [Test]
+    public void SlangMarksAPositionInvariant_WhereTheShaderAsks([Values(false, true)] bool asked)
+    {
+        var source = $$"""
+            struct Placed { {{(asked ? "[vk::invariant] " : "")}}float4 position : SV_Position; };
+
+            [shader("vertex")]
+            Placed VertexMain(float4 position : POSITION)
+            {
+                Placed placed;
+                placed.position = position;
+                return placed;
+            }
+            """;
+        const uint decorate = 4u << 16 | 71, builtIn = 11, position = 0, decorateFlag = 3u << 16 | 71, invariant = 18;
+
+        var words = MemoryMarshal.Cast<byte, uint>(Shaders.Compile(source, "VertexMain", SlangcStage.Vertex)).ToArray();
+
+        var placed = Enumerable.Range(0, words.Length - 3).Single(at =>
+            words[at] == decorate && words[at + 2] == builtIn && words[at + 3] == position);
+        var marks = Enumerable.Range(0, words.Length - 2).Count(at =>
+            words[at] == decorateFlag && words[at + 1] == words[placed + 1] && words[at + 2] == invariant);
+        Assert.That(marks, Is.EqualTo(asked ? 1 : 0));
     }
 
     [Test]

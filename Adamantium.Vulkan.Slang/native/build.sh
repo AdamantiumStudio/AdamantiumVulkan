@@ -2,7 +2,7 @@
 #
 # Builds the slang-c-shared shim on Linux/macOS and stages it, the Slang runtime and slangd under
 # runtimes/<rid>/native next to the C# project, which packs that folder as it is.
-# Slang is taken from $SLANG_DIR, else $VULKAN_SDK (the Vulkan SDK bundles Slang).
+# Slang is taken from $SLANG_DIR - a release of it, unpacked -, else $VULKAN_SDK (the Vulkan SDK bundles Slang).
 #   Usage:  ./native/build.sh [Release|Debug]
 #
 set -euo pipefail
@@ -35,6 +35,8 @@ cp "$shim" "$STAGE/"
 
 # The Slang runtime, under the names it is loaded by: the compiler by its soname (the shim and slangd link that), and
 # glslang - the SPIRV-Tools optimizer - which the compiler opens by its versioned name. Real files, not the symlinks.
+# The names hold the version, so those of an earlier one go first.
+rm -f "$STAGE"/libslang-compiler.* "$STAGE"/libslang-glslang*
 copied=()
 for pattern in "libslang-compiler.*$EXT*" "libslang-glslang*.$EXT"; do
     while IFS= read -r file; do
