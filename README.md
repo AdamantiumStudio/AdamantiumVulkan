@@ -14,6 +14,10 @@ The other packages have no registry to read from, so their bindings are generate
 rather than a bespoke parser: macros, bitfields, anonymous unions and platform conditionals mean there what they
 mean to a C compiler.
 
+`Adamantium.Metal`, not published yet, holds bindings to Metal 4, made by QuantumBinding from the headers of Apple's SDK:
+classes over the Objective-C objects, for Apple silicon. The headers are those of macOS 27: a call that is new in it ends
+the process on macOS 26.
+
 These packages are what the [Adamantium](https://github.com/AdamantiumStudio/AdamantiumEngine) engine is built on, but they
 carry no dependency on it and can be used on their own.
 
@@ -115,6 +119,9 @@ dotnet run -c Release
 The WebGPU bindings are regenerated the same way in `Adamantium.WebGpu.Generator`, from a newer
 [`webgpu.idl`](https://gpuweb.github.io/gpuweb/webgpu.idl) put in its folder; that needs neither QuantumBinding nor an SDK.
 Their tests draw in this machine's Edge or Chrome, with no window shown, and are ignored where there is neither.
+
+`Adamantium.Metal.Generator` is run the same way, on a Mac with Xcode: it reads the headers of the macOS SDK that `xcrun`
+names.
 
 ## Status
 

@@ -70,6 +70,10 @@ jobs:
       - name: Test WebGPU
         run: dotnet test Adamantium.WebGpu.Tests/Adamantium.WebGpu.Tests.csproj -c Release --no-build
 
+      # Where there is no Metal 4 only the layouts of the structs are checked.
+      - name: Test Metal
+        run: dotnet test Adamantium.Metal.Tests/Adamantium.Metal.Tests.csproj -c Release --no-build
+
       - name: Pack
         shell: bash
         run: |
