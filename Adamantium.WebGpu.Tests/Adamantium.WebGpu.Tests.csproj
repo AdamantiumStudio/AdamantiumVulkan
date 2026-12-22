@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The WebGPU binding at work in this machine's browser, Edge or Chrome, out of sight: the page of
+       Adamantium.WebGpu.BrowserTests runs the checks and reports them here. With no such browser, or no WebGPU in it, they
+       are ignored, or fail where ADAMANTIUM_WEBGPU_TESTS_NEED_A_BROWSER=1 says this machine has one. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.7.0" />
+    <PackageReference Include="NUnit" Version="3.13.2" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Adamantium.WebGpu.Generator\Adamantium.WebGpu.Generator.csproj" />
+    <ProjectReference Include="..\Adamantium.WebGpu.BrowserTests\Adamantium.WebGpu.BrowserTests.csproj"
+                      ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+
+  <!-- What the generator wrote, to compare with what it writes now. -->
+  <ItemGroup>
+    <None Include="..\Adamantium.WebGpu\Generated\**" LinkBase="Generated" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="PublishPage" AfterTargets="Build">
+    <MSBuild Projects="..\Adamantium.WebGpu.BrowserTests\Adamantium.WebGpu.BrowserTests.csproj" Targets="Publish"
+             Properties="Configuration=$(Configuration);NoBuild=true;PublishDir=$(MSBuildProjectDirectory)\$(OutDir)page\" />
+  </Target>
+
+</Project>

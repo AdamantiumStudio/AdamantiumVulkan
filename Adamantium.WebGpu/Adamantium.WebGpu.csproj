@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsTrimmable>true</IsTrimmable>
+
+    <IsPackable>true</IsPackable>
+    <PackageId>Adamantium.WebGpu</PackageId>
+    <Version>0.1.0</Version>
+    <Description>C# bindings to WebGPU for .NET in the browser, generated from the specification's own WebIDL: the classes, descriptors and enumerations of WebGPU as ordinary .NET ones. The calls of a frame are written into memory and made by the page in one go, so drawing does not cross into JavaScript for each of them.</Description>
+    <PackageTags>webgpu;webassembly;browser;graphics;bindings;gpu</PackageTags>
+  </PropertyGroup>
+
+  <!-- The page's half of the binding, imported from the assembly itself: nothing to copy beside the application. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Generated\webgpu.js" LogicalName="webgpu.js" />
+  </ItemGroup>
+
+</Project>
