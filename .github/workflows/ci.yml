@@ -77,9 +77,17 @@ jobs:
                    Adamantium.WebGpu; do
             dotnet pack "$p/$p.csproj" -c Release -o artifacts
           done
-          for f in artifacts/*.nupkg; do
-            unzip -l "$f" | grep -q ' icon.png$' || { echo "$f has no icon.png"; exit 1; }
-          done
+
+      # In PowerShell, which every runner has: the Windows one has no unzip any more.
+      - name: Icons of the packages
+        shell: pwsh
+        run: |
+          foreach ($file in Get-ChildItem artifacts/*.nupkg) {
+            $package = [IO.Compression.ZipFile]::OpenRead($file.FullName)
+            $names = $package.Entries.FullName
+            $package.Dispose()
+            if ($names -notcontains 'icon.png') { throw "$($file.Name) has no icon.png" }
+          }
 
   shader-object-layer:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
