@@ -4,6 +4,7 @@
     <TargetFramework>net11.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsTrimmable>true</IsTrimmable>
     <OutputPath>..\Output\$(Configuration)</OutputPath>
 
     <IsPackable>true</IsPackable>
