@@ -58,6 +58,7 @@ public unsafe partial class SpirvResources : IUnmanagedWrapper<Adamantium.Vulkan
     public Result GetResourceListForType(ResourceType type, out SpvcReflectedResource[] resource_list, out ulong resource_size)
     {
         Adamantium.Vulkan.Spirv.Cross.Interop.SpvcReflectedResource* arg2 = default;
+        resource_size = default;
         var result = Adamantium.Vulkan.Spirv.Cross.Interop.SpirvCrossInterop.spvc_resources_get_resource_list_for_type(this, type, out arg2, out resource_size);
         resource_list = new Adamantium.Vulkan.Spirv.Cross.SpvcReflectedResource[resource_size];
         for (var i = 0U; i < resource_size; ++i)

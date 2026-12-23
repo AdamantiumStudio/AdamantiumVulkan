@@ -133,4 +133,66 @@ public class ShaderTests
             Assert.That(result.OutputCount, Is.EqualTo(2u), "the depth is no color");
         });
     }
+
+    [Test]
+    public void SpirvCross_ReadsTheSceneARayIsTracedThrough()
+    {
+        const string source = """
+            [[vk::binding(1, 0)]] RaytracingAccelerationStructure scene;
+            [[vk::binding(2, 0)]] RWStructuredBuffer<uint> met;
+
+            [shader("compute")]
+            [numthreads(1, 1, 1)]
+            void ComputeMain()
+            {
+                RayDesc ray;
+                ray.Origin = 0;
+                ray.Direction = float3(0, 0, 1);
+                ray.TMin = 0;
+                ray.TMax = 100;
+                RayQuery<RAY_FLAG_NONE> query;
+                query.TraceRayInline(scene, RAY_FLAG_NONE, 0xFF, ray);
+                query.Proceed();
+                met[0] = query.CommittedStatus();
+            }
+            """;
+        using var reflection = new SpirvReflection(Shaders.Compile(source, "ComputeMain", SlangcStage.Compute));
+
+        var result = reflection.Disassemble();
+        var scene = result.AccelerationStructures.Single().Description;
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(scene.Name, Is.EqualTo("scene"));
+            Assert.That(scene.SlotIndex, Is.EqualTo(1u));
+            Assert.That(result.AllResources, Has.Count.EqualTo(2), "the ray itself is bound nowhere");
+        });
+    }
+
+    // SPIRV-Cross has no list of ray queries, and leaves the count as it was when it refuses.
+    [Test]
+    public void SpirvCross_RefusingAList_GivesNone_WhateverTheCountWasBefore()
+    {
+        var spirv = Shaders.Compile(Shaders.Lit, "FragmentMain", SlangcStage.Fragment);
+        SpirvContext.Create(out var context);
+        try
+        {
+            context.ParseSpirv(spirv, (ulong)spirv.Length / 4, out var parsed);
+            context.CreateCompiler(Backend.Hlsl, parsed, CaptureMode.TakeOwnership, out var compiler);
+            compiler.CreateShaderResources(out var resources);
+            resources.GetResourceListForType(ResourceType.UniformBuffer, out var buffers, out var count);
+            Assert.That(count, Is.EqualTo(1UL));
+            Assert.That(buffers, Has.Length.EqualTo(1));
+
+            var result = resources.GetResourceListForType(ResourceType.RayQuery, out var queries, out count);
+
+            Assert.That(result, Is.EqualTo(Spirv.Cross.Result.ErrorInvalidArgument));
+            Assert.That(count, Is.Zero);
+            Assert.That(queries, Is.Empty);
+        }
+        finally
+        {
+            context.Destroy();
+        }
+    }
 }
