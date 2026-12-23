@@ -168,4 +168,31 @@ public class ShaderTests
             Assert.That(result.AllResources, Has.Count.EqualTo(2), "the ray itself is bound nowhere");
         });
     }
+
+    // SPIRV-Cross has no list of ray queries, and leaves the count as it was when it refuses.
+    [Test]
+    public void SpirvCross_RefusingAList_GivesNone_WhateverTheCountWasBefore()
+    {
+        var spirv = Shaders.Compile(Shaders.Lit, "FragmentMain", SlangcStage.Fragment);
+        SpirvContext.Create(out var context);
+        try
+        {
+            context.ParseSpirv(spirv, (ulong)spirv.Length / 4, out var parsed);
+            context.CreateCompiler(Backend.Hlsl, parsed, CaptureMode.TakeOwnership, out var compiler);
+            compiler.CreateShaderResources(out var resources);
+            resources.GetResourceListForType(ResourceType.UniformBuffer, out var buffers, out var count);
+            Assert.That(count, Is.EqualTo(1UL));
+            Assert.That(buffers, Has.Length.EqualTo(1));
+
+            var result = resources.GetResourceListForType(ResourceType.RayQuery, out var queries, out count);
+
+            Assert.That(result, Is.EqualTo(Spirv.Cross.Result.ErrorInvalidArgument));
+            Assert.That(count, Is.Zero);
+            Assert.That(queries, Is.Empty);
+        }
+        finally
+        {
+            context.Destroy();
+        }
+    }
 }
