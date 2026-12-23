@@ -4,6 +4,7 @@
     <TargetFramework>net11.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsTrimmable>true</IsTrimmable>
 
     <!-- Not published yet: the bindings are still being made. -->
     <IsPackable>false</IsPackable>
