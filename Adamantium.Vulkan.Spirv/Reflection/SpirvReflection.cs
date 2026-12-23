@@ -30,8 +30,7 @@ namespace Adamantium.Vulkan.Spirv.Reflection
                 ResourceType.SampledImage,
                 ResourceType.StorageImage,
                 ResourceType.StorageBuffer,
-                ResourceType.AccelerationStructure,
-                ResourceType.RayQuery
+                ResourceType.AccelerationStructure
             };
         }
 
@@ -66,6 +65,7 @@ namespace Adamantium.Vulkan.Spirv.Reflection
             foreach (var resourceType in resourcesToReflect)
             {
                 lastResult = resources.GetResourceListForType(resourceType, out var shaderResources, out var size);
+                SpirvResultHelper.CheckResult(lastResult, "SpvcResources::GetResourceListForType");
 
                 for (ulong i = 0; i < (ulong)shaderResources.Length; ++i)
                 {
