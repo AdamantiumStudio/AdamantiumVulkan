@@ -27,6 +27,9 @@ public class ExcludeMetal3Pass : PreGeneratorPass
         "MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray",
         "MTLLogContainer", "MTLFunctionLog", "MTLFunctionLogDebugLocation",
 
+        // The effects of MetalFX that Metal 3 records.
+        "MTLFXSpatialScaler", "MTLFXTemporalScaler", "MTLFXTemporalDenoisedScaler", "MTLFXFrameInterpolator",
+
         // Pipelines.
         "MTLRenderPipelineDescriptor", "MTLRenderPipelineColorAttachmentDescriptor",
         "MTLRenderPipelineColorAttachmentDescriptorArray", "MTLMeshRenderPipelineDescriptor",

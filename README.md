@@ -13,9 +13,9 @@ The WebGPU bindings come from `webgpu.idl`, the WebIDL the W3C publishes with th
 have no registry to read from, so it reads their C headers, through Clang's own front end rather than a bespoke parser:
 macros, bitfields, anonymous unions and platform conditionals mean there what they mean to a C compiler.
 
-`Adamantium.Metal`, not published yet, holds bindings to Metal 4, made by QuantumBinding from the headers of Apple's SDK:
-classes over the Objective-C objects, for Apple silicon. The headers are those of macOS 27: a call that is new in it ends
-the process on macOS 26.
+`Adamantium.Metal`, not published yet, holds bindings to Metal 4 and MetalFX, made by QuantumBinding from the headers of
+Apple's SDK: classes over the Objective-C objects, for Apple silicon. The headers are those of macOS 27: a call that is
+new in it ends the process on macOS 26.
 
 These packages are what the [Adamantium](https://github.com/AdamantiumStudio/AdamantiumEngine) engine is built on, but they
 carry no dependency on it and can be used on their own.
