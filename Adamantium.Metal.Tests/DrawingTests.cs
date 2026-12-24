@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Threading;
 using NUnit.Framework;
 using QuantumBinding.Utils;
 
@@ -25,8 +24,6 @@ public unsafe class DrawingTests
             return tint;
         }
         """;
-
-    private static readonly TimeSpan Patience = TimeSpan.FromSeconds(30);
 
     // Wide at the bottom of the picture (Metal's y points up), a point at the top; then its color.
     private static readonly float[] Corners = [-0.5f, -0.5f, 0.5f, -0.5f, 0.0f, 0.5f];
@@ -88,7 +85,7 @@ public unsafe class DrawingTests
         encoder.DrawPrimitives(PrimitiveType.Triangle, 0, 3);
         encoder.EndEncoding();
         commands.EndCommandBuffer();
-        CommitAndWait(queue, commands);
+        DeviceWork.CommitAndWait(queue, commands);
 
         var pixels = new byte[Size * Size * 4];
         fixed (byte* destination = pixels)
@@ -132,22 +129,6 @@ public unsafe class DrawingTests
         {
             return device.NewBuffer((nuint)source, (ulong)values.Length * sizeof(float), ResourceOptions.StorageModeShared);
         }
-    }
-
-    private static void CommitAndWait(CommandQueue queue, CommandBuffer commands)
-    {
-        using var done = new ManualResetEventSlim();
-        var failure = string.Empty;
-        using var options = new CommitOptions();
-        options.AddFeedbackHandler(feedback =>
-        {
-            failure = feedback.Error == null ? string.Empty : feedback.Error.Description;
-            done.Set();
-        });
-        queue.Commit([commands], 1, options);
-
-        Assert.That(done.Wait(Patience), Is.True, "the device is done in time");
-        Assert.That(failure, Is.Empty, "what the device says of the commands");
     }
 
     private static string ColorAt(byte[] pixels, int x, int y)

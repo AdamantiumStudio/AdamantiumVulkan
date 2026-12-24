@@ -1089,6 +1089,18 @@ internal static unsafe partial class MetalInterop
     internal static extern nuint MTL4FunctionDescriptor_init(nuint receiver, nuint selector);
 
     [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTL4FXFrameInterpolator_encodeToCommandBuffer_(nuint receiver, nuint selector, nuint commandBuffer);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTL4FXSpatialScaler_encodeToCommandBuffer_(nuint receiver, nuint selector, nuint commandBuffer);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTL4FXTemporalDenoisedScaler_encodeToCommandBuffer_(nuint receiver, nuint selector, nuint commandBuffer);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTL4FXTemporalScaler_encodeToCommandBuffer_(nuint receiver, nuint selector, nuint commandBuffer);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
     internal static extern nuint MTL4IndirectInstanceAccelerationStructureDescriptor_init(nuint receiver, nuint selector);
 
     [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
@@ -3588,6 +3600,1157 @@ internal static unsafe partial class MetalInterop
 
     [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
     internal static extern void MTLFunctionStitchingInputNode_setArgumentIndex_(nuint receiver, nuint selector, ulong value);
+
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXFrameInterpolatorBase_aspectRatio(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXFrameInterpolatorBase_colorTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXFrameInterpolatorBase_colorTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXFrameInterpolatorBase_colorTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_contentHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_contentWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXFrameInterpolatorBase_deltaTime(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_depthContentOffsetX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_depthContentOffsetY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXFrameInterpolatorBase_depthTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXFrameInterpolatorBase_depthTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXFrameInterpolatorBase_depthTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_distortionHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_distortionOffsetX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_distortionOffsetY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXFrameInterpolatorBase_distortionTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_distortionWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXFrameInterpolatorBase_farPlane(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXFrameInterpolatorBase_fence(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXFrameInterpolatorBase_fieldOfView(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_inputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_inputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXFrameInterpolatorBase_isDepthReversed(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXFrameInterpolatorBase_isUITextureComposited(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXFrameInterpolatorBase_jitterOffsetX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXFrameInterpolatorBase_jitterOffsetY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_motionContentOffsetX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_motionContentOffsetY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXFrameInterpolatorBase_motionTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXFrameInterpolatorBase_motionTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXFrameInterpolatorBase_motionTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXFrameInterpolatorBase_motionVectorScaleX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXFrameInterpolatorBase_motionVectorScaleY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXFrameInterpolatorBase_nearPlane(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_outputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_outputOffsetX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_outputOffsetY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXFrameInterpolatorBase_outputTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXFrameInterpolatorBase_outputTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXFrameInterpolatorBase_outputTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorBase_outputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXFrameInterpolatorBase_prevColorTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setAspectRatio_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setColorTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setContentHeight_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setContentWidth_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setDeltaTime_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setDepthContentOffsetX_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setDepthContentOffsetY_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setDepthReversed_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setDepthTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setDistortionHeight_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setDistortionOffsetX_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setDistortionOffsetY_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setDistortionTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setDistortionWidth_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setFarPlane_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setFence_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setFieldOfView_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setIsUITextureComposited_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setJitterOffsetX_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setJitterOffsetY_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setMotionContentOffsetX_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setMotionContentOffsetY_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setMotionTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setMotionVectorScaleX_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setMotionVectorScaleY_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setNearPlane_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setOutputOffsetX_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setOutputOffsetY_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setOutputTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setPrevColorTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setShouldResetHistory_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setUITexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setViewToClipMatrix_(nuint receiver, nuint selector, Adamantium.Metal.SimdFloat4x4 value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorBase_setWorldToViewMatrix_(nuint receiver, nuint selector, Adamantium.Metal.SimdFloat4x4 value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXFrameInterpolatorBase_shouldResetHistory(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXFrameInterpolatorBase_uiTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXFrameInterpolatorBase_uiTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXFrameInterpolatorBase_uiTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.SimdFloat4x4 MTLFXFrameInterpolatorBase_viewToClipMatrix(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.SimdFloat4x4 MTLFXFrameInterpolatorBase_worldToViewMatrix(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXFrameInterpolatorDescriptor_class_supportsDevice_(nuint receiver, nuint selector, nuint device);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXFrameInterpolatorDescriptor_class_supportsMetal4FX_(nuint receiver, nuint selector, nuint device);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXFrameInterpolatorDescriptor_colorTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXFrameInterpolatorDescriptor_depthTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXFrameInterpolatorDescriptor_init(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorDescriptor_inputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorDescriptor_inputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXFrameInterpolatorDescriptor_isDistortionTextureEnabled(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXFrameInterpolatorDescriptor_motionTextureFormat(nuint receiver, nuint selector);
+
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXFrameInterpolatorDescriptor_newFrameInterpolatorWithDevice_compiler_(nuint receiver, nuint selector, nuint device, nuint compiler);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorDescriptor_outputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXFrameInterpolatorDescriptor_outputTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXFrameInterpolatorDescriptor_outputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXFrameInterpolatorDescriptor_requiresPrevColorTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXFrameInterpolatorDescriptor_scaler(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorDescriptor_setColorTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorDescriptor_setDepthTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorDescriptor_setDistortionTextureEnabled_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorDescriptor_setInputHeight_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorDescriptor_setInputWidth_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorDescriptor_setMotionTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorDescriptor_setOutputHeight_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorDescriptor_setOutputTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorDescriptor_setOutputWidth_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorDescriptor_setRequiresPrevColorTexture_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorDescriptor_setScaler_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXFrameInterpolatorDescriptor_setUITextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXFrameInterpolatorDescriptor_uiTextureFormat(nuint receiver, nuint selector);
+
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.SpatialScalerColorProcessingMode MTLFXSpatialScalerBase_colorProcessingMode(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXSpatialScalerBase_colorTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXSpatialScalerBase_colorTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXSpatialScalerBase_colorTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXSpatialScalerBase_fence(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXSpatialScalerBase_inputContentHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXSpatialScalerBase_inputContentWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXSpatialScalerBase_inputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXSpatialScalerBase_inputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXSpatialScalerBase_outputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXSpatialScalerBase_outputTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXSpatialScalerBase_outputTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXSpatialScalerBase_outputTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXSpatialScalerBase_outputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXSpatialScalerBase_setColorTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXSpatialScalerBase_setFence_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXSpatialScalerBase_setInputContentHeight_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXSpatialScalerBase_setInputContentWidth_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXSpatialScalerBase_setOutputTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXSpatialScalerDescriptor_class_supportsDevice_(nuint receiver, nuint selector, nuint device);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXSpatialScalerDescriptor_class_supportsMetal4FX_(nuint receiver, nuint selector, nuint device);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.SpatialScalerColorProcessingMode MTLFXSpatialScalerDescriptor_colorProcessingMode(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXSpatialScalerDescriptor_colorTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXSpatialScalerDescriptor_init(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXSpatialScalerDescriptor_inputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXSpatialScalerDescriptor_inputWidth(nuint receiver, nuint selector);
+
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXSpatialScalerDescriptor_newSpatialScalerWithDevice_compiler_(nuint receiver, nuint selector, nuint device, nuint compiler);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXSpatialScalerDescriptor_outputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXSpatialScalerDescriptor_outputTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXSpatialScalerDescriptor_outputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXSpatialScalerDescriptor_setColorProcessingMode_(nuint receiver, nuint selector, Adamantium.Metal.SpatialScalerColorProcessingMode value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXSpatialScalerDescriptor_setColorTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXSpatialScalerDescriptor_setInputHeight_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXSpatialScalerDescriptor_setInputWidth_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXSpatialScalerDescriptor_setOutputHeight_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXSpatialScalerDescriptor_setOutputTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXSpatialScalerDescriptor_setOutputWidth_(nuint receiver, nuint selector, ulong value);
+
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_colorTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerBase_colorTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalDenoisedScalerBase_colorTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_denoiseStrengthMaskTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerBase_denoiseStrengthMaskTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalDenoisedScalerBase_denoiseStrengthMaskTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_depthTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerBase_depthTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalDenoisedScalerBase_depthTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_diffuseAlbedoTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerBase_diffuseAlbedoTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalDenoisedScalerBase_diffuseAlbedoTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_exposureTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_fence(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalDenoisedScalerBase_inputContentMaxScale(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalDenoisedScalerBase_inputContentMinScale(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalDenoisedScalerBase_inputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalDenoisedScalerBase_inputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalDenoisedScalerBase_isDepthReversed(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalDenoisedScalerBase_jitterOffsetX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalDenoisedScalerBase_jitterOffsetY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_motionTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerBase_motionTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalDenoisedScalerBase_motionTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalDenoisedScalerBase_motionVectorScaleX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalDenoisedScalerBase_motionVectorScaleY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_normalTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerBase_normalTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalDenoisedScalerBase_normalTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalDenoisedScalerBase_outputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_outputTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerBase_outputTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalDenoisedScalerBase_outputTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalDenoisedScalerBase_outputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalDenoisedScalerBase_preExposure(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_reactiveMaskTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerBase_reactiveMaskTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalDenoisedScalerBase_reactiveMaskTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_roughnessTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerBase_roughnessTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalDenoisedScalerBase_roughnessTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setColorTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setDenoiseStrengthMaskTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setDepthReversed_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setDepthTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setDiffuseAlbedoTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setExposureTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setFence_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setJitterOffsetX_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setJitterOffsetY_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setMotionTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setMotionVectorScaleX_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setMotionVectorScaleY_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setNormalTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setOutputTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setPreExposure_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setReactiveMaskTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setRoughnessTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setShouldResetHistory_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setSpecularAlbedoTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setSpecularHitDistanceTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setTransparencyOverlayTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setViewToClipMatrix_(nuint receiver, nuint selector, Adamantium.Metal.SimdFloat4x4 value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerBase_setWorldToViewMatrix_(nuint receiver, nuint selector, Adamantium.Metal.SimdFloat4x4 value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalDenoisedScalerBase_shouldResetHistory(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_specularAlbedoTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerBase_specularAlbedoTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalDenoisedScalerBase_specularAlbedoTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_specularHitDistanceTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerBase_specularHitDistanceTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalDenoisedScalerBase_specularHitDistanceTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerBase_transparencyOverlayTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerBase_transparencyOverlayTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalDenoisedScalerBase_transparencyOverlayTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.SimdFloat4x4 MTLFXTemporalDenoisedScalerBase_viewToClipMatrix(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.SimdFloat4x4 MTLFXTemporalDenoisedScalerBase_worldToViewMatrix(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalDenoisedScalerDescriptor_class_supportedInputContentMaxScaleForDevice_(nuint receiver, nuint selector, nuint device);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalDenoisedScalerDescriptor_class_supportedInputContentMinScaleForDevice_(nuint receiver, nuint selector, nuint device);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalDenoisedScalerDescriptor_class_supportsDevice_(nuint receiver, nuint selector, nuint device);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalDenoisedScalerDescriptor_class_supportsMetal4FX_(nuint receiver, nuint selector, nuint device);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerDescriptor_colorTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerDescriptor_denoiseStrengthMaskTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerDescriptor_depthTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerDescriptor_diffuseAlbedoTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerDescriptor_init(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalDenoisedScalerDescriptor_inputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalDenoisedScalerDescriptor_inputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalDenoisedScalerDescriptor_isAutoExposureEnabled(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalDenoisedScalerDescriptor_isDenoiseStrengthMaskTextureEnabled(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalDenoisedScalerDescriptor_isReactiveMaskTextureEnabled(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalDenoisedScalerDescriptor_isSpecularHitDistanceTextureEnabled(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalDenoisedScalerDescriptor_isTransparencyOverlayTextureEnabled(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerDescriptor_motionTextureFormat(nuint receiver, nuint selector);
+
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalDenoisedScalerDescriptor_newTemporalDenoisedScalerWithDevice_compiler_(nuint receiver, nuint selector, nuint device, nuint compiler);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerDescriptor_normalTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalDenoisedScalerDescriptor_outputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerDescriptor_outputTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalDenoisedScalerDescriptor_outputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerDescriptor_reactiveMaskTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalDenoisedScalerDescriptor_requiresSynchronousInitialization(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerDescriptor_roughnessTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setAutoExposureEnabled_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setColorTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setDenoiseStrengthMaskTextureEnabled_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setDenoiseStrengthMaskTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setDepthTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setDiffuseAlbedoTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setInputHeight_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setInputWidth_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setMotionTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setNormalTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setOutputHeight_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setOutputTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setOutputWidth_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setReactiveMaskTextureEnabled_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setReactiveMaskTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setRequiresSynchronousInitialization_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setRoughnessTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setSpecularAlbedoTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setSpecularHitDistanceTextureEnabled_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setSpecularHitDistanceTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setTransparencyOverlayTextureEnabled_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalDenoisedScalerDescriptor_setTransparencyOverlayTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerDescriptor_specularAlbedoTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerDescriptor_specularHitDistanceTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalDenoisedScalerDescriptor_transparencyOverlayTextureFormat(nuint receiver, nuint selector);
+
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_colorContentOffsetX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_colorContentOffsetY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalScalerBase_colorTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalScalerBase_colorTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalScalerBase_colorTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_depthContentOffsetX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_depthContentOffsetY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalScalerBase_depthTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalScalerBase_depthTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalScalerBase_depthTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalScalerBase_exposureTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalScalerBase_fence(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_inputContentHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalScalerBase_inputContentMaxScale(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalScalerBase_inputContentMinScale(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_inputContentWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_inputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_inputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalScalerBase_isDepthReversed(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalScalerBase_jitterOffsetX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalScalerBase_jitterOffsetY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_motionContentOffsetX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_motionContentOffsetY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalScalerBase_motionTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalScalerBase_motionTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalScalerBase_motionTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalScalerBase_motionVectorScaleX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalScalerBase_motionVectorScaleY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_outputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_outputOffsetX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_outputOffsetY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalScalerBase_outputTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalScalerBase_outputTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalScalerBase_outputTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_outputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalScalerBase_preExposure(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_reactiveMaskContentOffsetX(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerBase_reactiveMaskContentOffsetY(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalScalerBase_reactiveMaskTexture(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalScalerBase_reactiveMaskTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.TextureUsage MTLFXTemporalScalerBase_reactiveMaskTextureUsage(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalScalerBase_reset(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setColorContentOffsetX_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setColorContentOffsetY_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setColorTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setDepthContentOffsetX_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setDepthContentOffsetY_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setDepthReversed_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setDepthTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setExposureTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setFence_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setInputContentHeight_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setInputContentWidth_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setJitterOffsetX_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setJitterOffsetY_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setMotionContentOffsetX_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setMotionContentOffsetY_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setMotionTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setMotionVectorScaleX_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setMotionVectorScaleY_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setOutputOffsetX_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setOutputOffsetY_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setOutputTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setPreExposure_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setReactiveMaskContentOffsetX_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setReactiveMaskContentOffsetY_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setReactiveMaskTexture_(nuint receiver, nuint selector, nuint value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerBase_setReset_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalScalerDescriptor_class_supportedInputContentMaxScaleForDevice_(nuint receiver, nuint selector, nuint device);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalScalerDescriptor_class_supportedInputContentMinScaleForDevice_(nuint receiver, nuint selector, nuint device);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalScalerDescriptor_class_supportsDevice_(nuint receiver, nuint selector, nuint device);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalScalerDescriptor_class_supportsMetal4FX_(nuint receiver, nuint selector, nuint device);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalScalerDescriptor_colorTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalScalerDescriptor_depthTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalScalerDescriptor_init(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalScalerDescriptor_inputContentMaxScale(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern float MTLFXTemporalScalerDescriptor_inputContentMinScale(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerDescriptor_inputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerDescriptor_inputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalScalerDescriptor_isAutoExposureEnabled(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalScalerDescriptor_isInputContentPropertiesEnabled(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalScalerDescriptor_isJitteredMotionVectorsEnabled(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalScalerDescriptor_isOutputResolutionMotionVectorsEnabled(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalScalerDescriptor_isReactiveMaskTextureEnabled(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalScalerDescriptor_motionTextureFormat(nuint receiver, nuint selector);
+
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern nuint MTLFXTemporalScalerDescriptor_newTemporalScalerWithDevice_compiler_(nuint receiver, nuint selector, nuint device, nuint compiler);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerDescriptor_outputHeight(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalScalerDescriptor_outputTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern ulong MTLFXTemporalScalerDescriptor_outputWidth(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern Adamantium.Metal.PixelFormat MTLFXTemporalScalerDescriptor_reactiveMaskTextureFormat(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern byte MTLFXTemporalScalerDescriptor_requiresSynchronousInitialization(nuint receiver, nuint selector);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setAutoExposureEnabled_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setColorTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setDepthTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setInputContentMaxScale_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setInputContentMinScale_(nuint receiver, nuint selector, float value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setInputContentPropertiesEnabled_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setInputHeight_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setInputWidth_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setJitteredMotionVectorsEnabled_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setMotionTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setOutputHeight_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setOutputResolutionMotionVectorsEnabled_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setOutputTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setOutputWidth_(nuint receiver, nuint selector, ulong value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setReactiveMaskTextureEnabled_(nuint receiver, nuint selector, byte value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setReactiveMaskTextureFormat_(nuint receiver, nuint selector, Adamantium.Metal.PixelFormat value);
+
+    [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
+    internal static extern void MTLFXTemporalScalerDescriptor_setRequiresSynchronousInitialization_(nuint receiver, nuint selector, byte value);
 
     [DllImport(ObjectiveCRuntime.LibraryPath, EntryPoint = "objc_msgSend", ExactSpelling = true)]
     internal static extern Adamantium.Metal.CPUCacheMode MTLHeap_cpuCacheMode(nuint receiver, nuint selector);

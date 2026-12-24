@@ -26,7 +26,7 @@ public class MetalBindingGenerator : QuantumBindingGenerator
 
         var appRoot = AppContext.BaseDirectory.Substring(0, AppContext.BaseDirectory.LastIndexOf("bin"));
         var outputPath = Path.GetFullPath(Path.Combine(appRoot, "..", "Adamantium.Metal", "Generated"));
-        var sdkPath = FindSdk();
+        var sdkPath = AskXcode("--show-sdk-path");
         var frameworksPath = Path.Combine(sdkPath, "System", "Library", "Frameworks");
 
         options.GenerateSequentialLayout = true;
@@ -44,10 +44,13 @@ public class MetalBindingGenerator : QuantumBindingGenerator
         metalModule.TargetArchitecture = TargetArchitecture.arm64;
         metalModule.SdkPath = sdkPath;
         metalModule.FailOnParseErrors = true;
+        // MetalFX takes matrices of simd, which includes arm_neon.h: a header each compiler has its own of.
+        metalModule.FallbackIncludeDirs.Add(Path.Combine(AskXcode("clang", "-print-resource-dir"), "include"));
         // The text of the headers' comments is Apple's.
         metalModule.KeepComments = false;
         metalModule.Files.Add(Path.Combine(frameworksPath, "Metal.framework", "Headers", "Metal.h"));
         metalModule.Files.Add(Path.Combine(frameworksPath, "QuartzCore.framework", "Headers", "CAMetalLayer.h"));
+        metalModule.Files.Add(Path.Combine(frameworksPath, "MetalFX.framework", "Headers", "MetalFX.h"));
         metalModule.InteropClassAccessSpecifier = AccessSpecifier.Internal;
         metalModule.MethodClassName = "MetalNative";
         metalModule.InteropClassName = "MetalInterop";
@@ -76,8 +79,9 @@ public class MetalBindingGenerator : QuantumBindingGenerator
             new SequentialRegexRenamePass(
                 // The Metal 4 descriptor derives from this one, and without their prefixes the two would share a name.
                 new RegexRenameRunItem("^MTLAccelerationStructureDescriptor$", "AccelerationStructureDescriptorBase", types, false),
-                new RegexRenameRunItem("^_?MTL4?", string.Empty, types | RenameTargets.Method, false),
+                new RegexRenameRunItem("^_?MTL4?(FX)?", string.Empty, types | RenameTargets.Method, false),
                 new RegexRenameRunItem("^NewMTL4", "New", RenameTargets.Method, false),
+                new RegexRenameRunItem("^simd_float", "SimdFloat", types, false),
                 new RegexRenameRunItem("^CA(?=Metal)", string.Empty, types, false),
                 new RegexRenameRunItem("^_(?=NS)", string.Empty, types, false),
                 new RegexRenameRunItem("^OS_dispatch_data$", "DispatchData", types, false),
@@ -85,10 +89,10 @@ public class MetalBindingGenerator : QuantumBindingGenerator
             ExecutionPassKind.PerTranslationUnit);
     }
 
-    /// <summary>The macOS SDK that this Mac's developer tools use.</summary>
-    private static string FindSdk()
+    /// <summary>What this Mac's developer tools answer for the macOS SDK they use.</summary>
+    private static string AskXcode(params ReadOnlySpan<string> question)
     {
-        var start = new ProcessStartInfo("xcrun", ["--sdk", "macosx", "--show-sdk-path"]) { RedirectStandardOutput = true };
+        var start = new ProcessStartInfo("xcrun", ["--sdk", "macosx", .. question]) { RedirectStandardOutput = true };
         using var process = Process.Start(start);
         var path = process.StandardOutput.ReadToEnd().Trim();
         process.WaitForExit();
@@ -96,6 +100,7 @@ public class MetalBindingGenerator : QuantumBindingGenerator
         return process.ExitCode == 0
             ? path
             : throw new InvalidOperationException(
-                "xcrun finds no macOS SDK. Install Xcode or its command line tools before generating the bindings.");
+                $"xcrun does not answer {string.Join(' ', question)}. Install Xcode or its command line tools before "
+                + "generating the bindings.");
     }
 }

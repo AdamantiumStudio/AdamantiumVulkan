@@ -26,6 +26,7 @@ Region 48 0 24
 ResourceID 8 0
 SamplePosition 8 0 4
 ScissorRect 32 0 8 16 24
+SimdFloat4x4 64 0
 Size 24 0 8 16
 SizeAndAlign 16 0 8
 TextureSwizzleChannels 4 0 1 2 3
