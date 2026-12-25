@@ -60,7 +60,8 @@ Upstream: https://github.com/shader-slang/slang
 **Where:** `Adamantium.Vulkan.Spirv/runtimes/` — `win-x64/native/spirv-cross-c-shared.dll` and
 `linux-x64/native/libspirv-cross-c-shared.so`, both from Vulkan SDK 1.4.363.0 (the Linux build names version 0.68.0);
 `osx-arm64/native/libspirv-cross-c-shared.dylib`, version 0.68.0 from Vulkan SDK 1.4.363.1 (the arm64 slice of its
-universal binary)
+universal binary); `ios-arm64/native/libspirv-cross-c-shared.dylib`, version 0.68.0 built from the source at the tag
+`vulkan-sdk-1.4.363.0` by `Adamantium.Vulkan.Spirv/native/build-ios.sh`
 
 Used to read back what a compiled shader declares, so the engine can bind resources by what the shader actually asks
 for rather than by a hand-kept table.
