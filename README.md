@@ -13,7 +13,7 @@ The WebGPU bindings come from `webgpu.idl`, the WebIDL the W3C publishes with th
 have no registry to read from, so it reads their C headers, through Clang's own front end rather than a bespoke parser:
 macros, bitfields, anonymous unions and platform conditionals mean there what they mean to a C compiler.
 
-`Adamantium.Metal`, not published yet, holds bindings to Metal 4 and MetalFX, made by QuantumBinding from the headers of
+`Adamantium.Metal` holds bindings to Metal 4 and MetalFX, made by QuantumBinding from the headers of
 Apple's SDK: classes over the Objective-C objects, for Apple silicon. The headers are those of macOS 27: a call that is
 new in it ends the process on macOS 26.
 
@@ -29,7 +29,8 @@ carry no dependency on it and can be used on their own.
 | [`Adamantium.Vulkan.Slang`](https://www.nuget.org/packages/Adamantium.Vulkan.Slang) | Bindings to the Slang shader compiler, shipping the compiler itself and its language server, `slangd` |
 | [`Adamantium.Vulkan.Spirv`](https://www.nuget.org/packages/Adamantium.Vulkan.Spirv) | Bindings to SPIRV-Cross, for reading back what a compiled shader declares |
 | [`Adamantium.Vulkan.ShaderObjectLayer`](https://www.nuget.org/packages/Adamantium.Vulkan.ShaderObjectLayer) | Khronos' `VK_LAYER_KHRONOS_shader_object` for Windows x64, Linux x64 and macOS arm64, copied beside the application under `vulkan/layers/<rid>/`: shader objects on a driver without them |
-| `Adamantium.WebGpu` | Bindings to WebGPU for .NET in the browser; not published yet |
+| [`Adamantium.Metal`](https://www.nuget.org/packages/Adamantium.Metal) | Bindings to Metal 4 and MetalFX for Apple silicon |
+| [`Adamantium.WebGpu`](https://www.nuget.org/packages/Adamantium.WebGpu) | Bindings to WebGPU for .NET in the browser |
 
 ```
 dotnet add package Adamantium.Vulkan
@@ -77,7 +78,7 @@ themselves. It runs on the page's main thread, for an application of the `Micros
 
 - **.NET 11** or later. The shader packages target `netstandard2.0` only: the engine's source generators load them to
   compile shaders inside the C# compiler, which takes `netstandard2.0` alone.
-- **x64.** The projects build for that platform only; other architectures have not been tried.
+- **x64** on Windows and Linux, **arm64** on a Mac and an iPad. Metal is for Apple silicon only.
 - **A Vulkan driver** on the machine at run time. No SDK is needed to build: the loader resolves the driver's own
   library, and the Slang package carries the shader compiler with it - and `slangd`, which an editor starts from the
   application's folder for completion, hover and definitions in shaders.

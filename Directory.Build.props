@@ -48,6 +48,8 @@
        not pack ignores these properties regardless, so the guard bought nothing. -->
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+    <!-- The licenses of what the packages carry or are made from ask to be in every copy. -->
+    <None Include="$(MSBuildThisFileDirectory)THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" Visible="false" />
   </ItemGroup>
 
   <!-- Each package carries its OWN icon.png, taken from beside its csproj, because one icon for the whole repository
