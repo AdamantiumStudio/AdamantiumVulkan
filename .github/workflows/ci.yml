@@ -78,7 +78,7 @@ jobs:
         shell: bash
         run: |
           for p in Adamantium.Vulkan Adamantium.Vulkan.Loader Adamantium.Vulkan.Slang Adamantium.Vulkan.Spirv \
-                   Adamantium.WebGpu; do
+                   Adamantium.Metal Adamantium.WebGpu; do
             dotnet pack "$p/$p.csproj" -c Release -o artifacts
           done
 

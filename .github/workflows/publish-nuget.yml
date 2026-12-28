@@ -1,4 +1,4 @@
-# Publishes the five Adamantium.Vulkan packages to nuget.org without a stored key.
+# Publishes the bindings to Vulkan, Metal and WebGPU to nuget.org without a stored key.
 #
 # The job asks GitHub for a short-lived OIDC token, NuGet/login exchanges it for a temporary API key good for one
 # hour, and the push uses that. Nothing to rotate and nothing to leak - which matters, since API keys created from
@@ -48,13 +48,13 @@ jobs:
           path: Adamantium.Vulkan.ShaderObjectLayer/layers
           merge-multiple: true
 
-      # One project at a time rather than the solution, which also holds the generator and the tests: only these five
+      # One project at a time rather than the solution, which also holds the generators and the tests: only these
       # are IsPackable.
       # AnyCPU: the libraries load in any 64-bit process, the ARM64 ones of Apple Silicon included.
       - name: Pack
         run: |
           for p in Adamantium.Vulkan Adamantium.Vulkan.Loader Adamantium.Vulkan.Slang Adamantium.Vulkan.Spirv \
-                   Adamantium.Vulkan.ShaderObjectLayer; do
+                   Adamantium.Vulkan.ShaderObjectLayer Adamantium.Metal Adamantium.WebGpu; do
             echo "== $p"
             dotnet pack "$p/$p.csproj" -c Release -o artifacts
           done
